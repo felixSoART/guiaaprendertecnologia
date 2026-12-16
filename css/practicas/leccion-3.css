@@ -1,0 +1,308 @@
+/* ==========================================================================
+   LECCIÓN 3 «La pantalla de inicio» — estilos propios
+   Todas las clases empiezan por «l3-» para no chocar con otras lecciones.
+   Dentro de la maqueta .tablet todo se mide en em (ver estilos.css, punto 16).
+   ========================================================================== */
+
+/* Piezas de dibujo que se usan con <use>: no ocupan sitio en la página */
+.l3-simbolos { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+
+/* PRÁCTICA «Un paseo por tu tablet» ------------------------------------- */
+
+.l3-fondo { background: linear-gradient(160deg, #DCE7FF, #DDF3F1); }
+/* La pantalla recibe el foco (sin aro) cuando desaparece el botón que lo tenía */
+.l3-pantalla:focus { box-shadow: none; }
+
+
+/* La pantalla de inicio: seis iconos. 2 columnas en vertical, 3 en horizontal */
+
+.l3-inicio {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6em;
+}
+.l3-rejilla {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9em 0.6em;
+  width: 100%;
+  max-width: 21em;
+}
+.l3-icono {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3em;
+  min-width: 0;
+  min-height: 4.7em;
+  padding: 0.4em 0.2em;
+  border: 0;
+  border-radius: 1.2em;
+  background: none;
+  color: var(--tinta);
+  font-size: 1em;
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.l3-icono__dibujo {
+  display: block;
+  width: 5.2em; height: 5.2em;
+  border-radius: 25%;
+  box-shadow: 0 0.25em 0.6em rgba(27, 35, 64, 0.22);
+  transition: transform 0.08s ease;
+}
+.l3-icono:active .l3-icono__dibujo { transform: scale(0.9); }
+.l3-icono__nombre { font-size: 1.4em; }
+@media (min-width: 600px) {
+  .l3-rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7em 1em; max-width: 30em; }
+  .l3-icono__dibujo { width: 4.8em; height: 4.8em; }
+  .l3-icono__nombre { font-size: 1.3em; }
+}
+
+
+/* Una app abierta: una capa que tapa el inicio. Arriba, su icono y su nombre */
+
+.l3-app {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--blanco);
+  animation: l3-abrir 0.2s ease both;
+}
+.l3-app__barra {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  margin: 0;
+  padding: 0.6em 1em;
+  border-bottom: 0.12em solid rgba(27, 35, 64, 0.14);
+}
+.l3-app__icono { flex: none; width: 2.8em; height: 2.8em; }
+.l3-app__nombre { font-size: 2.1em; font-weight: 800; line-height: 1.1; }
+.l3-app__cuerpo {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  padding: 1em;
+}
+@keyframes l3-abrir {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Cámara: fondo oscuro, lo que «ve» la cámara y el botón de disparar */
+.l3-app--camara { background: var(--tinta); color: var(--blanco); }
+.l3-app--camara .l3-app__barra { border-bottom-color: rgba(255, 255, 255, 0.25); }
+.l3-camara__visor { flex: 1 1 0; min-width: 0; min-height: 0; width: 100%; height: 100%; }
+.l3-camara__disparador {
+  flex: none;
+  width: 3.8em; height: 3.8em;
+  border: 0.35em solid var(--tinta);
+  border-radius: 50%;
+  background: var(--blanco);
+  box-shadow: 0 0 0 0.25em var(--blanco);
+}
+@media (min-width: 600px) {
+  .l3-camara { flex-direction: row; gap: 1.6em; padding-right: 1.6em; }
+}
+
+/* Fotos: seis fotos pequeñas */
+.l3-app--fotos { background: var(--crema); }
+.l3-fotos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6em;
+  width: 100%;
+  max-width: 18em;
+}
+.l3-fotos__foto { display: block; width: 100%; height: auto; border-radius: 0.6em; }
+.l3-fotos__foto--1 { color: #BFD4FF; }
+.l3-fotos__foto--2 { color: var(--amarillo-claro); transform: scaleX(-1); }
+.l3-fotos__foto--3 { color: var(--l5-suave); }
+.l3-fotos__foto--4 { color: var(--l2-suave); transform: scaleX(-1); }
+.l3-fotos__foto--5 { color: var(--azul-claro); transform: scaleX(-1); }
+.l3-fotos__foto--6 { color: var(--l4-suave); }
+@media (min-width: 600px) {
+  .l3-fotos { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 24em; }
+}
+
+/* Mensajes: dos globos de conversación */
+.l3-app--mensajes { background: var(--l7-suave); }
+.l3-charla { align-items: stretch; width: 100%; max-width: 27em; margin: 0 auto; }
+.l3-charla__globo {
+  align-self: flex-start;
+  margin: 0;
+  padding: 0.45em 0.9em;
+  border-radius: 1.1em;
+  border-bottom-left-radius: 0.2em;
+  background: var(--blanco);
+  font-size: 1.6em;
+  font-weight: 700;
+}
+.l3-charla__globo--mio {
+  align-self: flex-end;
+  border-radius: 1.1em;
+  border-bottom-right-radius: 0.2em;
+  background: var(--l7);
+  color: var(--blanco);
+}
+
+/* Internet: una caja para buscar y la bola del mundo */
+.l3-app--internet { background: var(--azul-suave); }
+.l3-red__buscador {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  width: 100%;
+  max-width: 24em;
+  margin: 0;
+  padding: 0.6em 1.1em;
+  border: 0.15em solid var(--gris-borde);
+  border-radius: 2em;
+  background: var(--blanco);
+  color: var(--tinta-suave);
+  font-weight: 700;
+}
+.l3-red__buscador svg { flex: none; width: 2em; height: 2em; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+.l3-red__buscador span { font-size: 1.5em; }
+.l3-red__mundo { flex: none; width: 6.5em; height: 6.5em; }
+
+/* Ajustes: una lista con palancas (encendido / apagado) */
+.l3-app--ajustes { background: var(--gris-suave); }
+.l3-lista { gap: 0.6em; }
+.l3-lista__fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  width: 100%;
+  max-width: 24em;
+  margin: 0;
+  padding: 0.55em 1em;
+  border-radius: 0.9em;
+  background: var(--blanco);
+}
+.l3-lista__texto { min-width: 0; font-size: 1.5em; font-weight: 700; }
+.l3-lista__palanca {
+  position: relative;
+  flex: none;
+  width: 3.4em; height: 1.8em;
+  border-radius: 1em;
+  background: var(--gris-borde);
+}
+.l3-lista__palanca::after {
+  content: "";
+  position: absolute;
+  top: 0.25em; left: 0.25em;
+  width: 1.3em; height: 1.3em;
+  border-radius: 50%;
+  background: var(--blanco);
+}
+.l3-lista__palanca--si { background: var(--verde-oscuro); }
+.l3-lista__palanca--si::after { left: auto; right: 0.25em; }
+
+/* Reloj: la hora en grande */
+.l3-app--reloj { background: var(--l2-suave); }
+.l3-hora { gap: 0.4em; }
+.l3-hora__numeros { margin: 0; font-size: 6em; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+.l3-hora__dia { margin: 0; font-size: 1.6em; font-weight: 700; }
+
+
+/* Recientes: las apps abiertas, en pequeño. Cada tarjeta se puede subir con
+   el dedo (o con el ratón) y lleva debajo un botón «Cerrar» bien visible. */
+
+.l3-recientes {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.7em 0.5em;
+  background: var(--tinta-suave);
+  color: var(--blanco);
+  animation: l3-aparecer 0.18s ease both;
+}
+@keyframes l3-aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.l3-recientes__titulo { flex: none; margin: 0 0 0.4em; font-size: 1.5em; font-weight: 800; }
+.l3-recientes__vacio { margin: auto 0; padding: 0 1em; font-size: 1.5em; font-weight: 700; text-align: center; }
+.l3-tarjetas {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  width: 100%;
+  min-height: 0;
+}
+.l3-tarjeta {
+  flex: 0 1 7.6em;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  touch-action: none;                   /* el dedo sube la tarjeta, no la página */
+  -webkit-user-select: none;
+  user-select: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.l3-tarjeta--mueve { transition: none; }       /* mientras va pegada al dedo */
+.l3-tarjeta--sale { pointer-events: none; }    /* mientras se va volando */
+.l3-tarjeta__abrir {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 13em;
+  padding: 0.6em 0.2em;
+  border: 0;
+  border-radius: 1em;
+  background: var(--blanco);
+  box-shadow: 0 0.3em 0.8em rgba(0, 0, 0, 0.25);
+  color: var(--tinta);
+  font-size: 1em;
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: grab;
+}
+.l3-tarjeta__icono { display: block; width: 3.8em; height: 3.8em; }
+.l3-tarjeta__nombre { font-size: 1.35em; }
+.l3-tarjeta__cerrar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+  min-height: 4.7em;
+  padding: 0 0.2em;
+  border: 0.16em solid var(--blanco);
+  border-radius: 1em;
+  background: var(--tinta);
+  color: var(--blanco);
+  font-size: 1em;
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.l3-tarjeta__cerrar svg { flex: none; width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; }
+.l3-tarjeta__cerrar span { font-size: 1.35em; }
+.l3-tarjeta__cerrar:active { background: var(--azul-oscuro); }
+@media (min-width: 600px) {
+  .l3-tarjetas { gap: 1em; }
+  .l3-tarjeta { flex-basis: 10.5em; gap: 0.5em; }
+  .l3-tarjeta__abrir { min-height: 7em; }
+  .l3-tarjeta__nombre, .l3-tarjeta__cerrar span { font-size: 1.5em; }
+}

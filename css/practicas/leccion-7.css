@@ -1,0 +1,25 @@
+/* ==========================================================================
+   LECCIÓN 7 «Apps importantes» — estilos propios
+   Todas las clases empiezan por «l7-» para no chocar con otras lecciones.
+   Los colores de los dibujos (dentro de los SVG) son los de la paleta común.
+   ========================================================================== */
+
+/* PASO 1: la tablet en vertical no hace falta tan ancha como los otros dibujos */
+.paso__dibujo > .l7-inicio { max-width: 300px; }
+
+
+/* MOVIMIENTO: nada se mueve sin parar. Los dibujos con la clase .l7-animado tienen un
+   aro amarillo (.l7-aro) alrededor de lo que hay que tocar. leccion-7.js les pone
+   .l7-animado--en-marcha cuando entran en pantalla: el aro parpadea 3 veces y se para. */
+.l7-animado--en-marcha .l7-aro { animation: l7-latir 1.6s ease-in-out 3; }
+@keyframes l7-latir {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.15; }
+}
+
+
+/* PRÁCTICA «¿Qué app necesito?» ----------------------------------------- */
+
+/* El icono de cada respuesta: el mismo dibujo que en el paso 1. Llena la casilla
+   de 52 px que le da el test común (.test__opcion-icono). */
+.l7-icono { display: block; width: 52px; height: 52px; }

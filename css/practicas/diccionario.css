@@ -1,0 +1,197 @@
+/* ==========================================================================
+   Tablet fácil · Diccionario (diccionario.html)
+   Todas las clases empiezan por dic-. Los colores y medidas salen de estilos.css.
+   ========================================================================== */
+
+/* 1. CABECERA DE LA PÁGINA ================================================ */
+
+.dic-portada {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 24px 0 28px;
+}
+.dic-portada__texto { flex: 1 1 auto; min-width: 0; }
+.dic-portada__entrada { margin-bottom: 0; }
+/* Tabi solo sale cuando hay sitio: en un móvil, lo primero es el título */
+.tabi.dic-portada__tabi { display: none; width: 132px; height: 132px; border-width: 4px; }
+@media (min-width: 600px) {
+  .tabi.dic-portada__tabi { display: inline-flex; }
+}
+@media (min-width: 900px) {
+  .dic-portada { margin: 40px 0 36px; }
+}
+
+
+/* 2. ÍNDICE DE LETRAS ===================================================== */
+
+.dic-indice {
+  margin: 0 0 36px;
+  padding: 14px;
+  background: var(--blanco);
+  border: 2px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+.dic-indice__titulo { margin: 0 0 12px; font-weight: 700; line-height: 1.35; }
+.dic-indice__lista {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));   /* móvil: 4 letras por fila */
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dic-indice__lista li { max-width: none; }
+.dic-indice__letra {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--toque);
+  border: 2px solid var(--azul);
+  border-radius: 14px;
+  background: var(--blanco);
+  box-shadow: 0 3px 0 var(--azul-claro);
+  color: var(--azul-oscuro);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: none;
+}
+.dic-indice__letra:active { background: var(--azul-suave); box-shadow: 0 1px 0 var(--azul-claro); }
+@media (min-width: 480px) {
+  .dic-indice__lista { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@media (min-width: 700px) {
+  .dic-indice { padding: 20px 24px; }
+  .dic-indice__lista { gap: 12px; }
+}
+@media (min-width: 900px) {             /* todas en una fila solo si caben con 56 px cada una */
+  .dic-indice__lista { grid-template-columns: repeat(11, minmax(0, 1fr)); }
+}
+
+
+/* 3. GRUPOS POR LETRA ===================================================== */
+
+/* En un móvil la página es muy larga (22 tarjetas, una debajo de otra): ahí los
+   márgenes van algo más apretados. Lo que se toca sigue midiendo 56 px o más. */
+.dic-grupo { margin: 0 0 28px; }
+/* La letra, bien visible: un cuadro amarillo y una raya hasta el borde */
+.dic-grupo__titulo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 12px;
+}
+.dic-grupo__titulo::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--amarillo-claro);
+}
+.dic-grupo__letra {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75em; height: 1.75em;
+  border-radius: var(--radio-medio);
+  background: var(--amarillo);
+  color: var(--tinta);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.dic-lista {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 700px) {
+  .dic-grupo { margin-bottom: 36px; }
+  .dic-grupo__titulo { margin-bottom: 16px; }
+  .dic-grupo__letra { min-width: 2em; height: 2em; }
+  .dic-lista { gap: 16px; }
+}
+@media (min-width: 760px) {
+  .dic-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+}
+
+
+/* 4. LA TARJETA DE CADA PALABRA =========================================== */
+
+.dic-palabra {
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+  min-width: 0;
+  padding: 14px 18px 16px;
+  background: var(--blanco);
+  border: 2px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+.dic-palabra:target { border-color: var(--azul); }       /* si se llega con diccionario.html#dic-wifi */
+.dic-palabra__nombre { margin: 0 0 6px; font-size: 1.75rem; line-height: 1.15; }
+.dic-palabra__dicho { margin: 0 0 8px; color: var(--tinta-suave); line-height: 1.4; }
+.dic-palabra__dicho strong { color: var(--tinta); white-space: nowrap; }   /* «Wi-Fi» no se parte en dos líneas */
+.dic-palabra__texto { margin: 0 0 12px; line-height: 1.5; }
+.dic-palabra__pie:empty { display: none; }               /* palabra sin lección y aparato sin voz */
+
+/* Abajo: «Escuchar» y «Sale en la lección N». Si no caben juntos, uno bajo otro. */
+.dic-palabra__pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: auto;                    /* en una fila de dos tarjetas, los botones quedan a la misma altura */
+}
+.dic-palabra__escuchar { min-width: 0; max-width: 100%; }
+.dic-palabra__leccion {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--toque);
+  padding: 6px 16px 6px 10px;
+  border: 2px solid var(--leccion);
+  border-radius: var(--radio-medio);
+  background: var(--leccion-suave);
+  color: var(--tinta);
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;               /* el subrayado va solo en las palabras, no en el redondel */
+}
+.dic-palabra__leccion:active { background: var(--blanco); }
+.dic-palabra__numero {                  /* redondel con el número y el color de la lección */
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.8em; height: 1.8em;
+  border-radius: 50%;
+  background: var(--leccion);
+  color: var(--blanco);
+  font-weight: 800;
+  line-height: 1;
+}
+.dic-palabra__sale { min-width: 0; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
+@media (min-width: 700px) {
+  .dic-palabra { padding: 22px 24px; }
+  .dic-palabra__texto { margin-bottom: 16px; }
+}
+
+
+/* 5. FINAL ================================================================ */
+
+.dic-fin { margin: 44px 0 0; }
+
+@media print {
+  .dic-indice, .dic-fin { display: none; }
+  .dic-palabra { box-shadow: none; page-break-inside: avoid; break-inside: avoid; }
+}

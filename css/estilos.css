@@ -1,0 +1,1596 @@
+/* ==========================================================================
+   TABLET FÁCIL — Sistema de diseño común
+   --------------------------------------------------------------------------
+   Índice
+    1. Variables (colores, letra, medidas)
+    2. Base
+    3. Utilidades
+    4. Botones
+    5. Cabecera y pie
+    6. Títulos de sección y tarjetas
+    7. Portada (index.html)
+    8. Portada de lección
+    9. Pasos de una lección
+   10. Avisos (truco, ojo, en iPad, nota), listas y leyendas
+   11. Caja «Recuerda»
+   12. Práctica
+   13. Tabi y sus mensajes
+   14. Misiones
+   15. Test
+   16. Maqueta de tablet
+   17. Fin de práctica y celebración
+   18. Navegación entre lecciones
+   19. Movimiento reducido e impresión
+   ========================================================================== */
+
+
+/* 1. VARIABLES ============================================================ */
+
+:root {
+  /* Colores de marca */
+  --azul: #1E4FD8;            /* color principal. Texto blanco encima: 6,6:1 */
+  --azul-oscuro: #173FB0;     /* texto azul sobre fondos claros: 8:1 o más */
+  --azul-sombra: #12338F;     /* canto inferior de los botones azules */
+  --azul-claro: #C9D6F7;      /* bordes azulados */
+  --azul-suave: #E8EEFF;      /* fondos azulados */
+  --amarillo: #FFB703;        /* acento. Encima, siempre texto oscuro (--tinta) */
+  --amarillo-sombra: #D99A00;
+  --amarillo-claro: #FFE08A;
+  --amarillo-suave: #FFF3CF;
+  --crema: #FFF8EE;           /* fondo de la página */
+  --crema-oscura: #F4E8D5;    /* reserva de imágenes */
+  --blanco: #FFFFFF;
+  --verde: #2E9E5B;           /* lo conseguido (rellenos y bordes, NO texto) */
+  --verde-oscuro: #1F7A45;    /* fondo verde con texto blanco */
+  --verde-texto: #17603A;     /* texto verde sobre claro: 7,5:1 */
+  --verde-suave: #E2F5E9;
+  --coral: #F28B6E;           /* avisos de cuidado (bordes) */
+  --coral-texto: #8A2A10;
+  --coral-suave: #FFE9E1;
+  --tinta: #1B2340;           /* texto normal: casi negro azulado */
+  --tinta-suave: #465070;     /* texto secundario: 7,5:1 sobre crema */
+  --borde: #E8DCC8;           /* borde cálido de tarjetas */
+  --gris-suave: #EEF1F7;
+  --gris-borde: #B9C2D8;
+
+  /* Un color por lección (texto blanco encima: 5:1 o más) y su tono suave */
+  --l1: #1E4FD8;  --l1-suave: #E8EEFF;   /* azul */
+  --l2: #7B3FC4;  --l2-suave: #F1E9FB;   /* violeta */
+  --l3: #0A726E;  --l3-suave: #DDF3F1;   /* turquesa */
+  --l4: #A85006;  --l4-suave: #FCEBD7;   /* naranja tostado */
+  --l5: #C02667;  --l5-suave: #FBE4EE;   /* frambuesa */
+  --l6: #1E7B45;  --l6-suave: #E1F4E8;   /* verde */
+  --l7: #BF3327;  --l7-suave: #FCE5E2;   /* rojo teja */
+  --l8: #1B5E7B;  --l8-suave: #DFEEF5;   /* azul petróleo */
+  --leccion: var(--azul);                /* color de la lección actual */
+  --leccion-suave: var(--azul-suave);
+
+  /* Letra */
+  --fuente: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, "Helvetica Neue", Arial, sans-serif;
+  --letra: 1.25rem;           /* 20 px: texto normal */
+  --letra-pequena: 1.125rem;  /* 18 px: SOLO etiquetas muy cortas («Lección 1 de 8», «Práctica»). Nunca menos */
+  --letra-grande: 1.4rem;
+
+  /* Medidas */
+  --ancho-pagina: 1180px;
+  --ancho-lectura: 34em;      /* unas 60 letras por línea */
+  --margen: 16px;             /* margen lateral de la página */
+  --radio: 20px;              /* tarjetas */
+  --radio-medio: 16px;        /* botones y cajas pequeñas */
+  --alto-boton: 60px;
+  --toque: 56px;              /* tamaño mínimo de cualquier zona táctil */
+  --sombra: 0 1px 0 rgba(27, 35, 64, 0.04), 0 8px 22px rgba(27, 35, 64, 0.07);
+  --sombra-fuerte: 0 2px 0 rgba(27, 35, 64, 0.05), 0 14px 34px rgba(27, 35, 64, 0.14);
+}
+
+/* El color propio de cada lección. Se activa con <body data-leccion="N">
+   o, en cualquier elemento, con la clase .color-leccion-N. */
+[data-leccion="1"], .color-leccion-1 { --leccion: var(--l1); --leccion-suave: var(--l1-suave); }
+[data-leccion="2"], .color-leccion-2 { --leccion: var(--l2); --leccion-suave: var(--l2-suave); }
+[data-leccion="3"], .color-leccion-3 { --leccion: var(--l3); --leccion-suave: var(--l3-suave); }
+[data-leccion="4"], .color-leccion-4 { --leccion: var(--l4); --leccion-suave: var(--l4-suave); }
+[data-leccion="5"], .color-leccion-5 { --leccion: var(--l5); --leccion-suave: var(--l5-suave); }
+[data-leccion="6"], .color-leccion-6 { --leccion: var(--l6); --leccion-suave: var(--l6-suave); }
+[data-leccion="7"], .color-leccion-7 { --leccion: var(--l7); --leccion-suave: var(--l7-suave); }
+[data-leccion="8"], .color-leccion-8 { --leccion: var(--l8); --leccion-suave: var(--l8-suave); }
+
+
+/* 2. BASE ================================================================= */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  color-scheme: light;                /* solo tema claro: que el navegador no lo oscurezca */
+  color-scheme: only light;
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+/* Tamaño de letra elegido en la cabecera (lo pone comun.js) */
+html[data-letra="grande"] { font-size: 115%; }
+html[data-letra="muy-grande"] { font-size: 132%; }
+
+body {
+  margin: 0;
+  font-family: var(--fuente);
+  font-size: var(--letra);
+  line-height: 1.6;
+  color: var(--tinta);
+  background: var(--crema);
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3, h4 {
+  margin: 0 0 0.5em;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+h1 { font-size: 2.2rem; }
+h2 { font-size: 1.7rem; }
+h3 { font-size: 1.35rem; }
+
+p { margin: 0 0 1em; max-width: var(--ancho-lectura); }
+ul, ol { margin: 0 0 1em; padding-left: 1.4em; }
+li { max-width: var(--ancho-lectura); }
+strong { font-weight: 800; }
+
+a { color: var(--azul-oscuro); text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
+
+img, svg { max-width: 100%; }
+img { display: block; height: auto; }
+svg { vertical-align: middle; }
+figure { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { touch-action: manipulation; }
+a { touch-action: manipulation; }
+[hidden] { display: none !important; }
+
+/* Foco bien visible: un aro oscuro y grueso, separado del elemento.
+   Solo aparece al moverse con el teclado (no al tocar o hacer clic). */
+:focus { outline: 4px solid var(--tinta); outline-offset: 3px; }
+:focus:not(:focus-visible) { outline: none; }
+[tabindex="-1"]:focus { outline: none; }
+
+main { display: block; }
+main [id] { scroll-margin-top: 16px; }
+
+
+/* 3. UTILIDADES =========================================================== */
+
+/* Caja central de la página */
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho-pagina);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--margen);
+  padding-right: var(--margen);
+}
+@media (min-width: 700px) {
+  :root { --margen: 32px; }
+}
+
+/* Texto solo para lectores de pantalla */
+.oculto-visual {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.centrado { text-align: center; }
+.centrado > p { margin-left: auto; margin-right: auto; }
+
+/* Enlace «Saltar al contenido» (solo aparece con el teclado) */
+.saltar {
+  position: absolute;
+  left: 8px; top: -100px;
+  z-index: 100;
+  padding: 14px 20px;
+  background: var(--tinta);
+  color: var(--blanco);
+  font-weight: 700;
+  border-radius: 12px;
+}
+.saltar:focus { top: 8px; }
+
+/* Aviso para quien no tiene JavaScript */
+.sin-js {
+  margin: 16px auto;
+  max-width: 40em;
+  padding: 16px 20px;
+  background: var(--amarillo-suave);
+  border: 2px solid var(--amarillo);
+  border-radius: var(--radio-medio);
+}
+.sin-js p { margin: 0; }
+
+/* Icono de línea (los que da TF.icono) */
+.icono {
+  flex: none;
+  width: 1.3em; height: 1.3em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Imágenes ilustradas 3:2 (portada.jpg, leccion-N.jpg, reto-final.jpg).
+   El fondo de reserva evita saltos mientras la imagen no existe. */
+.ilustracion {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: var(--crema-oscura);
+  border-radius: 24px;
+}
+
+
+/* 4. BOTONES ============================================================== */
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: var(--alto-boton);
+  padding: 10px 26px;
+  border: 2px solid transparent;
+  border-radius: var(--radio-medio);
+  background: var(--blanco);
+  color: var(--tinta);
+  font-family: inherit;
+  font-size: var(--letra);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+}
+.boton:active { transform: translateY(3px); }
+
+/* Principal: la acción más importante de la pantalla */
+.boton--principal {
+  background: var(--azul);
+  color: var(--blanco);
+  box-shadow: 0 4px 0 var(--azul-sombra);
+}
+.boton--principal:active { box-shadow: 0 1px 0 var(--azul-sombra); background: var(--azul-oscuro); }
+
+/* Secundario: acciones alternativas */
+.boton--secundario {
+  background: var(--blanco);
+  color: var(--azul-oscuro);
+  border-color: var(--azul);
+  box-shadow: 0 4px 0 var(--azul-claro);
+}
+.boton--secundario:active { box-shadow: 0 1px 0 var(--azul-claro); background: var(--azul-suave); }
+
+/* Suave: ayudas (Escuchar, Dame una pista) */
+.boton--suave {
+  background: var(--azul-suave);
+  color: var(--azul-oscuro);
+  border-color: var(--azul-claro);
+}
+.boton--suave:active { background: var(--azul-claro); }
+
+/* Acento: amarillo, para algo especial (reto final) */
+.boton--acento {
+  background: var(--amarillo);
+  color: var(--tinta);
+  box-shadow: 0 4px 0 var(--amarillo-sombra);
+}
+.boton--acento:active { box-shadow: 0 1px 0 var(--amarillo-sombra); }
+
+.boton--grande { min-height: 68px; padding: 12px 32px; font-size: var(--letra-grande); border-radius: 18px; }
+.boton--bloque { display: flex; width: 100%; }
+.boton[disabled], .boton[aria-disabled="true"] { opacity: 0.55; cursor: default; box-shadow: none; transform: none; }
+
+/* Botón que parece un enlace (acciones discretas) */
+.boton-enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--toque);
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--tinta-suave);
+  font-size: var(--letra-pequena);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+  cursor: pointer;
+}
+
+/* Botón «Escuchar» (lo crea TF.botonEscuchar). Mientras habla, se pone azul y dice «Parar». */
+.boton-escuchar { min-height: var(--toque); padding: 6px 20px; }
+.boton-escuchar[aria-pressed="true"] { background: var(--azul); border-color: var(--azul); color: var(--blanco); }
+
+/* Fila de botones: se reparten y bajan de línea solos */
+.botones { display: flex; flex-wrap: wrap; gap: 14px; }
+.botones--centro { justify-content: center; }
+
+
+/* 5. CABECERA Y PIE ======================================================= */
+
+.cabecera {
+  background: var(--blanco);
+  border-bottom: 2px solid var(--borde);
+}
+.cabecera__dentro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  padding-top: 10px;
+  padding-bottom: 12px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--toque);
+  margin-right: auto;
+  padding-right: 6px;
+  border-radius: 12px;
+  color: var(--tinta);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.logo__icono { flex: none; width: 44px; height: 44px; }
+.logo__texto { display: flex; flex-direction: column; }
+.logo__texto span { color: var(--azul); }
+
+.cabecera__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  order: 3;
+  width: 100%;
+}
+.cabecera__enlace {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--toque);
+  padding: 6px 16px;
+  border: 2px solid var(--borde);
+  border-radius: 14px;
+  background: var(--crema);
+  color: var(--tinta);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.cabecera__enlace:active { background: var(--crema-oscura); }
+.cabecera__enlace[aria-current="page"] {
+  background: var(--azul-suave);
+  border-color: var(--azul);
+  color: var(--azul-oscuro);
+  box-shadow: inset 0 -4px 0 var(--azul);
+}
+
+/* Control de tamaño de letra: tres «A» cada vez más grandes */
+.letra { display: flex; align-items: center; gap: 4px; }
+.letra__etiqueta { display: none; margin-right: 6px; font-size: var(--letra-pequena); font-weight: 700; }
+.letra__boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--toque);
+  height: var(--toque);
+  padding: 0;
+  border: 2px solid var(--borde);
+  border-radius: 14px;
+  background: var(--blanco);
+  color: var(--tinta);
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+.letra__boton--1 { font-size: 18px; }
+.letra__boton--2 { font-size: 24px; }
+.letra__boton--3 { font-size: 30px; }
+.letra__boton:active { background: var(--azul-suave); }
+.letra__boton[aria-pressed="true"] {
+  background: var(--azul);
+  border-color: var(--azul);
+  color: var(--blanco);
+  box-shadow: 0 3px 0 var(--azul-sombra);
+}
+
+@media (min-width: 760px) {
+  .cabecera__dentro { gap: 12px 16px; padding-top: 12px; padding-bottom: 14px; }
+  .logo { margin-right: 8px; font-size: 1.4rem; }
+  .logo__texto { flex-direction: row; gap: 0.28em; }
+  .cabecera__nav { order: 0; width: auto; margin-right: auto; }
+  .cabecera__enlace { flex: none; }
+  .letra__etiqueta { display: inline; }
+}
+
+.pie {
+  margin-top: 56px;
+  padding: 28px 0 36px;
+  background: var(--blanco);
+  border-top: 2px solid var(--borde);
+  font-size: var(--letra-pequena);
+  color: var(--tinta-suave);
+}
+.pie p { margin: 0 0 6px; }
+.pie__marca { color: var(--tinta); }
+.pie .pie__aviso { font-size: var(--letra); }
+.pie__enlaces { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 10px 0 0 -12px; padding: 0; list-style: none; }
+.pie__enlaces a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--toque);
+  padding: 0 12px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+
+/* 6. TÍTULOS DE SECCIÓN Y TARJETAS ======================================== */
+
+.seccion { margin: 48px 0; }
+.seccion__titulo { margin-bottom: 0.9em; }
+/* La raya amarilla bajo los títulos de sección es la firma visual de la web */
+.seccion__titulo::after {
+  content: "";
+  display: block;
+  width: 64px; height: 7px;
+  margin-top: 10px;
+  border-radius: 99px;
+  background: var(--amarillo);
+}
+.centrado > .seccion__titulo::after { margin-left: auto; margin-right: auto; }
+
+.tarjeta {
+  padding: 20px;
+  background: var(--blanco);
+  border: 2px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+@media (min-width: 700px) {
+  .tarjeta { padding: 28px; }
+}
+
+
+/* 7. PORTADA (index.html) ================================================= */
+
+.portada {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);  /* siempre así: una columna «auto» no deja encoger el contenido */
+  gap: 36px;
+  align-items: center;
+  padding: 28px 0 20px;
+}
+.portada__titulo {
+  margin: 0 0 0.3em;
+  font-size: 2.3rem;
+  font-size: clamp(2.3rem, 7vw, 3.6rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+.portada__titulo em { font-style: normal; color: var(--azul); white-space: nowrap; }
+.portada__lema { margin-bottom: 1.2em; font-size: 1.35rem; line-height: 1.45; max-width: 24em; }
+
+.portada__imagen { position: relative; margin: 0 4px 14px; }
+.portada__imagen::before {              /* mancha amarilla girada detrás de la foto */
+  content: "";
+  position: absolute;
+  top: 7%; right: -6px; bottom: -12px; left: -6px;
+  background: var(--amarillo);
+  border-radius: 32px;
+  transform: rotate(-2deg);
+}
+.portada__foto {
+  position: relative;
+  border: 5px solid var(--blanco);
+  border-radius: 28px;
+  box-shadow: var(--sombra-fuerte);
+}
+.tabi.portada__tabi {
+  position: absolute;
+  left: 10px; bottom: -20px;
+  width: 96px; height: 96px;
+  box-shadow: var(--sombra-fuerte);
+}
+
+@media (min-width: 900px) {
+  .portada { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; padding: 52px 0 36px; }
+  .tabi.portada__tabi { left: -26px; bottom: -26px; width: 128px; height: 128px; border-width: 4px; }
+}
+
+/* Progreso: «Has hecho X de 8 lecciones» y una barra de 8 tramos */
+.progreso { max-width: 26em; margin-top: 26px; }
+.progreso__texto { margin: 0 0 8px; font-weight: 700; }
+.progreso__barra { display: flex; gap: 5px; }
+.progreso__tramo {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  border: 2px solid var(--crema-oscura);
+  border-radius: 8px;
+  background: var(--crema-oscura);
+  color: var(--blanco);
+}
+.progreso__tramo .icono { width: 16px; height: 16px; stroke-width: 4; visibility: hidden; }
+.progreso__tramo--hecho { background: var(--verde-oscuro); border-color: var(--verde-oscuro); }
+.progreso__tramo--hecho .icono { visibility: visible; }
+
+/* «Antes de empezar»: cuatro ideas con icono */
+.ideas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.idea {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: none;
+  padding: 16px 18px;
+  background: var(--blanco);
+  border: 2px solid var(--borde);
+  border-radius: var(--radio);
+}
+.idea__icono {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: var(--amarillo-suave);
+  font-size: 2rem;
+  line-height: 1;
+}
+.idea:nth-child(2) .idea__icono { background: var(--verde-suave); }
+.idea:nth-child(3) .idea__icono { background: var(--azul-suave); }
+.idea:nth-child(4) .idea__icono { background: var(--coral-suave); }
+.idea__texto { margin: 0; line-height: 1.4; }
+.idea__texto strong { display: block; }
+@media (min-width: 620px) {
+  .ideas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+}
+@media (min-width: 1040px) {
+  .ideas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .idea { flex-direction: column; align-items: flex-start; padding: 22px; }
+}
+
+/* Las 8 tarjetas de lección */
+.lecciones { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.lecciones > li { max-width: none; }
+.tarjeta-leccion {
+  position: relative;
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+  background: var(--blanco);
+  border: 2px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  color: var(--tinta);
+  text-decoration: none;
+  transition: transform 0.08s ease;
+}
+.tarjeta-leccion:active { transform: translateY(3px); }
+.tarjeta-leccion__imagen {
+  flex: none;
+  align-self: stretch;
+  width: 108px;
+  height: auto;
+  min-height: 108px;
+  object-fit: cover;
+  background: var(--leccion-suave);
+}
+.tarjeta-leccion__numero {
+  position: absolute;
+  top: 10px; left: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px; height: 44px;
+  border: 3px solid var(--blanco);
+  border-radius: 50%;
+  background: var(--leccion);
+  color: var(--blanco);
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.tarjeta-leccion__cuerpo {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 14px 16px;
+}
+.tarjeta-leccion__titulo { margin: 0; font-size: 1.3rem; line-height: 1.2; }
+.tarjeta-leccion__resumen { margin: 6px 0 0; font-size: var(--letra); line-height: 1.4; color: var(--tinta-suave); }
+.tarjeta-leccion__hecha {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 3px 12px 3px 8px;
+  border-radius: 99px;
+  background: var(--verde-suave);
+  color: var(--verde-texto);
+  font-size: var(--letra-pequena);
+  font-weight: 800;
+  line-height: 1.4;
+}
+.tarjeta-leccion__hecha .icono { width: 1.1em; height: 1.1em; stroke-width: 3.4; }
+.tarjeta-leccion--hecha { border-color: var(--verde); }
+
+/* En móvil la miniatura es un cuadrado fijo: así el dibujo se reconoce y no se
+   estira con el alto de la tarjeta. */
+@media (max-width: 619px) {
+  .tarjeta-leccion__imagen {
+    align-self: flex-start;
+    width: 96px; height: 96px;
+    min-height: 0;
+    margin: 12px 0 12px 12px;
+    border-radius: 14px;
+  }
+  .tarjeta-leccion__numero { top: 4px; left: 4px; }
+}
+@media (min-width: 620px) {
+  .lecciones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  .tarjeta-leccion { flex-direction: column; }
+  .tarjeta-leccion__imagen { width: 100%; min-height: 0; aspect-ratio: 3 / 2; align-self: auto; }
+  .tarjeta-leccion__numero { top: 12px; left: 12px; width: 52px; height: 52px; font-size: 1.55rem; }
+  .tarjeta-leccion__cuerpo { justify-content: flex-start; padding: 18px 20px 20px; }
+}
+@media (min-width: 1040px) {
+  .lecciones { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Tarjetas de «Reto final» y «Diccionario» */
+.extras { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.tarjeta-extra {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: var(--blanco);
+  border: 2px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  color: var(--tinta);
+  text-decoration: none;
+  transition: transform 0.08s ease;
+}
+.tarjeta-extra:active { transform: translateY(3px); }
+.tarjeta-extra__icono {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px; height: 84px;
+  border-radius: 18px;
+  background: var(--amarillo-suave);
+  font-size: 2.6rem;
+  line-height: 1;
+}
+.tarjeta-extra--diccionario .tarjeta-extra__icono { background: var(--azul-suave); }
+.tarjeta-extra__cuerpo { flex: 1 1 auto; min-width: 0; }
+.tarjeta-extra__titulo { margin: 0; font-size: 1.4rem; }
+.tarjeta-extra__texto { margin: 4px 0 0; font-size: var(--letra); line-height: 1.4; color: var(--tinta-suave); }
+.tarjeta-extra__flecha {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--azul);
+  color: var(--blanco);
+}
+.tarjeta-extra--hecha { border-color: var(--verde); }
+@media (max-width: 479px) {             /* en móviles, todo un poco más recogido */
+  .tarjeta-extra { gap: 12px; padding: 14px; }
+  .tarjeta-extra__icono { width: 64px; height: 64px; font-size: 2rem; }
+  .tarjeta-extra__flecha { width: 40px; height: 40px; }
+}
+@media (min-width: 760px) {
+  .extras { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  .tarjeta-extra { padding: 22px; gap: 20px; }
+}
+
+/* «Borrar mi progreso»: discreto, al final */
+.borrar-progreso { margin: 40px 0 0; text-align: center; }
+.borrar-progreso__caja {
+  max-width: 30em;
+  margin: 8px auto 0;
+  padding: 20px;
+  background: var(--blanco);
+  border: 2px solid var(--borde);
+  border-radius: var(--radio);
+}
+.borrar-progreso__caja p { margin-left: auto; margin-right: auto; }
+.borrar-progreso__mensaje { margin: 8px auto 0; font-weight: 700; color: var(--verde-texto); }
+.borrar-progreso__mensaje:empty { display: none; }
+
+
+/* 8. PORTADA DE LECCIÓN =================================================== */
+
+.leccion-portada {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  margin: 24px 0 36px;
+}
+.leccion-portada__texto { min-width: 0; }
+.leccion-portada__numero {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 4px 18px;
+  border-radius: 99px;
+  background: var(--leccion);
+  color: var(--blanco);
+  font-size: var(--letra-pequena);
+  font-weight: 800;
+}
+.leccion-portada__titulo {
+  margin: 0 0 0.3em;
+  font-size: 2.2rem;
+  font-size: clamp(2.2rem, 6.5vw, 3.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+.leccion-portada__entrada { font-size: 1.35rem; line-height: 1.45; margin-bottom: 1em; }
+.leccion-portada__imagen { box-shadow: var(--sombra-fuerte); border: 5px solid var(--blanco); }
+
+/* «En esta lección aprenderás» */
+.aprenderas {
+  padding: 18px 20px;
+  background: var(--blanco);
+  border: 2px solid var(--borde);
+  border-left: 8px solid var(--leccion);
+  border-radius: var(--radio-medio);
+}
+.aprenderas__titulo { margin: 0 0 8px; font-size: 1.2rem; }
+.aprenderas ul { margin: 0; padding: 0; list-style: none; }
+.aprenderas li { position: relative; margin: 0.4em 0; padding-left: 1.9em; line-height: 1.4; }
+.aprenderas li::before {                /* redondel de color */
+  content: "";
+  position: absolute;
+  left: 0; top: 0.1em;
+  width: 1.25em; height: 1.25em;
+  border-radius: 50%;
+  background: var(--leccion);
+}
+.aprenderas li::after {                 /* marca ✓ dibujada con bordes */
+  content: "";
+  position: absolute;
+  left: 0.45em; top: 0.32em;
+  width: 0.35em; height: 0.62em;
+  border: solid var(--blanco);
+  border-width: 0 0.17em 0.17em 0;
+  transform: rotate(45deg);
+}
+
+/* Que el paso 1 asome en la primera pantalla: en estrecho la imagen no pasa de
+   260 px de alto y, desde 700 px, va a la derecha del texto. */
+@media (max-width: 699px) {
+  .leccion-portada__imagen { max-height: 260px; }
+}
+@media (min-width: 700px) {
+  .leccion-portada { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 28px; }
+}
+@media (min-width: 900px) {
+  .leccion-portada { gap: 48px; margin: 40px 0 48px; }
+}
+
+
+/* 9. PASOS DE UNA LECCIÓN ================================================= */
+
+/* <ol class="pasos"> con un <li class="paso"> por paso. Dentro, por este orden:
+   .paso__titulo, .paso__texto y .paso__dibujo (el botón Escuchar lo pone comun.js).
+   El número grande sale solo (contador CSS). */
+.pasos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+}
+.paso {
+  counter-increment: paso;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: none;
+  padding: 20px;
+  background: var(--blanco);
+  border: 2px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+.paso__titulo {                         /* dentro, SOLO texto (sin etiquetas) */
+  order: 1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);   /* el texto puede encoger: nunca se sale */
+  align-items: center;
+  column-gap: 0.55em;
+  margin: 0 0 14px;
+  font-size: 1.6rem;
+}
+.paso__titulo::before {                 /* el número grande del paso */
+  content: counter(paso);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2em; height: 2em;
+  border-radius: 50%;
+  background: var(--leccion);
+  color: var(--blanco);
+  font-size: 1em;
+  letter-spacing: 0;
+}
+/* Cajita con el botón «Escuchar» (la pone comun.js) */
+.paso__escuchar { order: 2; justify-self: start; min-width: 0; margin-bottom: 16px; }
+/* Nota que sale junto a un botón «Escuchar» si el aparato no tiene voz */
+.nota-voz {
+  max-width: var(--ancho-lectura);
+  margin: 10px 0 0;
+  padding: 10px 14px;
+  border: 2px solid var(--gris-borde);
+  border-radius: 12px;
+  background: var(--gris-suave);
+  line-height: 1.4;
+}
+.nota-voz:empty { display: none; }
+.paso__texto { order: 4; min-width: 0; }
+.paso__texto > :last-child { margin-bottom: 0; }
+
+/* El hueco del dibujo: un panel del color suave de la lección */
+.paso__dibujo {
+  order: 5;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 18px;
+  background: var(--leccion-suave);
+  border-radius: var(--radio-medio);
+}
+.paso__dibujo > svg { display: block; width: 100%; max-width: 360px; height: auto; }
+.paso__dibujo figcaption { font-size: var(--letra); font-weight: 700; text-align: center; line-height: 1.35; }
+
+/* En pantallas estrechas el dibujo va debajo del texto. Con .paso--dibujo-antes
+   va ENCIMA del texto (útil cuando el texto explica el dibujo). */
+.paso--dibujo-antes .paso__dibujo { order: 3; margin: 0 0 20px; }
+
+@media (max-width: 479px) {
+  .paso__dibujo { padding: 10px; }      /* en móvil, más sitio para el dibujo */
+  /* con la letra muy grande, el título baja un punto para que quepan las palabras largas */
+  html[data-letra="muy-grande"] .paso__titulo { font-size: 1.35rem; }
+}
+@media (min-width: 700px) {
+  .pasos { gap: 28px; }
+  .paso { padding: 28px; }
+  .paso__titulo { font-size: 1.75rem; }
+}
+/* En pantallas anchas: texto a la izquierda y dibujo a la derecha */
+@media (min-width: 900px) {
+  .paso {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 36px;
+  }
+  .paso__titulo { grid-column: 1; grid-row: 1; }
+  .paso__escuchar { grid-column: 1; grid-row: 2; }
+  .paso__texto { grid-column: 1; grid-row: 3; }
+  .paso__dibujo, .paso--dibujo-antes .paso__dibujo { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
+  .paso--sin-dibujo { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+/* 10. AVISOS, LISTAS Y LEYENDAS =========================================== */
+
+/* Avisos: <p class="aviso aviso--truco"><strong>Truco.</strong> Texto…</p>
+   Hay cuatro: --truco (amarillo), --ojo (coral), --ipad (gris) y --nota (azul claro, neutro).
+   Las medidas van en em para que el icono y su hueco crezcan con el tamaño de letra. */
+.aviso {
+  position: relative;
+  max-width: var(--ancho-lectura);
+  margin: 16px 0 1em;
+  padding: 14px 16px 14px 3.1em;
+  border: 2px solid var(--amarillo);
+  border-radius: var(--radio-medio);
+  background: var(--amarillo-suave);
+  line-height: 1.5;
+}
+.paso__texto .aviso { max-width: none; }   /* dentro de un paso, tan ancho como el dibujo */
+.aviso::before {
+  content: "💡";
+  content: "💡" / "";
+  position: absolute;
+  left: 0.55em; top: 0.43em;
+  width: 1.4em;
+  font-size: 1.28em;
+  line-height: 1.3;
+  text-align: center;
+}
+.aviso--truco { border-color: #EBB21A; background: var(--amarillo-suave); }
+.aviso--ojo { border-color: var(--coral); background: var(--coral-suave); }
+.aviso--ojo::before { content: "👀"; content: "👀" / ""; }
+.aviso--ipad { border-color: var(--gris-borde); background: var(--gris-suave); }
+/* Nota de tono neutro (ni truco ni cuidado): «Si eres niño o niña…», «Si usas gafas…» */
+.aviso--nota { border-color: var(--azul-claro); background: var(--azul-suave); }
+.aviso--nota::before { content: "👉"; content: "👉" / ""; }
+.aviso--ipad::before {                  /* una tablet pequeña dibujada con bordes */
+  content: "";
+  left: 1em; top: 0.8em;
+  width: 1.2em; height: 1.6em;
+  border: 0.15em solid var(--tinta);
+  border-bottom-width: 0.3em;
+  border-radius: 0.25em;
+  font-size: 1em;
+}
+@media (max-width: 479px) {             /* en móviles el icono va en línea con la primera palabra: cabe más texto */
+  .aviso { padding: 12px 14px; }
+  .aviso::before {
+    position: static;
+    display: inline-block;
+    width: auto;
+    margin-right: 0.3em;
+    font-size: 1.3em;
+    line-height: 1;
+    vertical-align: -0.15em;
+  }
+  .aviso--ipad::before { width: 0.9em; height: 1.2em; margin-right: 0.45em; font-size: 1em; vertical-align: -0.2em; }
+}
+
+/* Lista normal con puntos del color de la lección */
+.lista, .paso__texto ul { margin: 0 0 1em; padding: 0; list-style: none; }
+.lista > li, .paso__texto ul > li { position: relative; margin: 0.5em 0; padding-left: 1.35em; }
+.lista > li::before, .paso__texto ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0.1em; top: 0.55em;
+  width: 0.55em; height: 0.55em;
+  border-radius: 50%;
+  background: var(--leccion);
+}
+
+/* Leyenda numerada: explica las partes numeradas de un dibujo.
+   Los redondeles son iguales que las marcas del dibujo (.marca). */
+.leyenda { margin: 0 0 1em; padding: 0; list-style: none; counter-reset: leyenda; }
+.leyenda > li { counter-increment: leyenda; position: relative; margin: 0.55em 0; padding-left: 2.3em; line-height: 1.45; }
+.leyenda > li::before {
+  content: counter(leyenda);
+  position: absolute;
+  left: 0; top: -0.05em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.65em; height: 1.65em;
+  border-radius: 50%;
+  background: var(--leccion);
+  color: var(--blanco);
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Marcas numeradas dentro de un SVG:
+   <g class="marca"><circle cx="…" cy="…" r="19"/><text x="…" y="…">1</text></g>
+   y su línea: <path class="marca-linea" d="…"/> */
+.marca circle { fill: var(--leccion); stroke: var(--blanco); stroke-width: 3; }
+.marca text {
+  fill: var(--blanco);
+  font-family: var(--fuente);
+  font-size: 21px;                      /* unidades del dibujo: con un redondel de r="19" */
+  font-weight: 800;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.marca-linea { fill: none; stroke: var(--amarillo); stroke-width: 3.5; stroke-linecap: round; }
+
+/* Tecla o botón nombrado dentro de un texto: «toca <span class="tecla">Apagar</span>».
+   Es «inline» (no «inline-block») a propósito: así el punto o la coma que la siguen no se
+   quedan solos al principio de la línea siguiente. */
+.tecla {
+  display: inline;
+  padding: 0 0.45em;
+  border: 2px solid var(--gris-borde);
+  border-bottom-width: 4px;
+  border-radius: 8px;
+  background: var(--blanco);
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+
+/* 11. CAJA «RECUERDA» ===================================================== */
+
+.recuerda {
+  margin: 48px 0;
+  padding: 24px 20px;
+  background: var(--tinta);
+  border-radius: var(--radio);
+  color: var(--blanco);
+}
+.recuerda__titulo { display: flex; align-items: center; gap: 0.5em; margin: 0 0 16px; font-size: 1.7rem; color: var(--amarillo); }
+.recuerda__titulo::before { content: "⭐"; content: "⭐" / ""; font-size: 0.9em; }
+.recuerda__lista { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: idea; }
+.recuerda__lista > li {
+  counter-increment: idea;
+  position: relative;
+  min-height: 2em;
+  padding-left: 2.6em;
+  line-height: 1.45;
+}
+.recuerda__lista > li::before {
+  content: counter(idea);
+  position: absolute;
+  left: 0; top: -0.1em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9em; height: 1.9em;
+  border-radius: 50%;
+  background: var(--amarillo);
+  color: var(--tinta);
+  font-weight: 800;
+  line-height: 1;
+}
+@media (min-width: 700px) {
+  .recuerda { padding: 32px; }
+}
+
+
+/* 12. PRÁCTICA ============================================================ */
+
+/* Panel azulado: «aquí te toca a ti». En pantallas estrechas va de lado a lado
+   para que el simulador tenga todo el ancho posible. */
+.practica {
+  margin: 44px calc(var(--margen) * -1);
+  padding: 28px var(--margen) 32px;
+  background: var(--azul-suave);
+  border-top: 2px solid var(--azul-claro);
+  border-bottom: 2px solid var(--azul-claro);
+}
+.practica__etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 4px 16px;
+  border-radius: 99px;
+  background: var(--amarillo);
+  color: var(--tinta);
+  font-size: var(--letra-pequena);
+  font-weight: 800;
+}
+.practica__titulo { margin: 0 0 0.35em; font-size: 1.9rem; }
+.practica__entrada { margin-bottom: 0; }
+.practica__zona {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  max-width: 760px;
+  margin: 20px auto 0;
+}
+.practica__zona > * { min-width: 0; }
+@media (min-width: 700px) {
+  .practica { margin: 52px 0; padding: 36px; border: 2px solid var(--azul-claro); border-radius: 28px; }
+}
+/* En pantallas anchas, el título y la zona de juego comparten la misma columna centrada (760 px) */
+@media (min-width: 900px) {
+  .practica { padding-left: calc(50% - 382px); padding-right: calc(50% - 382px); }
+}
+
+
+/* 13. TABI Y SUS MENSAJES ================================================= */
+
+/* La mascota siempre va sobre un redondel blanco */
+.tabi {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px; height: 76px;
+  overflow: hidden;
+  border: 3px solid var(--amarillo);
+  border-radius: 50%;
+  background: var(--blanco);
+}
+.tabi img { width: 100%; height: 100%; object-fit: contain; transform: scale(1.12); background: var(--blanco); }
+/* La Tabi «pensando» lleva una bombilla arriba a la derecha: va un poco más pequeña y
+   corrida hacia la izquierda, para que el redondel no corte la bombilla por la mitad. */
+.tabi img[src*="tabi-pensando"] { transform: translate(-5%, 2%) scale(0.98); }
+.tabi--pequeno { width: 60px; height: 60px; }
+.tabi--grande { width: 150px; height: 150px; border-width: 5px; }
+
+.tabi-mensaje {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px 14px 14px;
+  border: 2px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--blanco);
+  animation: aparecer 0.25s ease both;
+}
+.tabi-mensaje__cuerpo { flex: 1 1 auto; min-width: 0; }
+.tabi-mensaje__titulo { margin: 0; font-weight: 800; line-height: 1.3; display: flex; align-items: center; gap: 8px; }
+.tabi-mensaje__titulo .icono { width: 1.2em; height: 1.2em; stroke-width: 3.4; }
+.tabi-mensaje__texto { margin: 2px 0 0; line-height: 1.4; }
+.tabi-mensaje--bien { border-color: var(--verde); background: var(--verde-suave); }
+.tabi-mensaje--bien .tabi-mensaje__titulo { color: var(--verde-texto); }
+.tabi-mensaje--casi { border-color: var(--coral); background: var(--coral-suave); }
+.tabi-mensaje--pista { border-color: var(--azul-claro); background: var(--azul-suave); }
+/* Compacto: para sitios con poco espacio (la misión actual). En pantallas
+   estrechas va sin la imagen de Tabi, para no tapar el simulador. */
+.tabi-mensaje--compacto { padding: 8px 14px; gap: 12px; border-radius: var(--radio-medio); line-height: 1.35; }
+.tabi-mensaje--compacto .tabi { display: none; }
+.tabi-mensaje--compacto .tabi-mensaje__texto { line-height: 1.35; }
+@media (min-width: 600px) {
+  .tabi-mensaje--compacto { padding: 8px 14px 8px 8px; }
+  .tabi-mensaje--compacto .tabi { display: inline-flex; }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+
+/* 14. MISIONES ============================================================ */
+
+/* La misión actual: MUY destacada y pegada al simulador.
+   Va al fondo de un hueco de alto reservado (.mision-hueco, lo pone comun.js):
+   cuando sale un mensaje, la caja crece HACIA ARRIBA dentro del hueco y el
+   simulador de debajo no se mueve (quien apunta con el dedo no pierde el sitio).
+   No se queda pegada al desplazarse: taparía la parte de arriba del simulador. */
+.mision-hueco {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 17.25rem;                 /* en móvil: misión de 2 líneas + mensaje de título y 3 líneas */
+}
+/* Si un mensaje no cabe en el hueco, comun.js recoloca la página para que el simulador no se
+   mueva (sinSalto). Por eso en toda la zona de las misiones se apaga el «anclaje» automático
+   del navegador: Chrome lo compensaría por su cuenta (dos veces) y Safari no. */
+.zona-misiones, .mision-hueco { overflow-anchor: none; }
+.mision-actual {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px 16px;
+  padding: 14px 16px 16px;
+  background: var(--amarillo-claro);
+  border: 3px solid var(--amarillo);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-fuerte);
+}
+.mision-actual__etiqueta {
+  justify-self: start;
+  margin: 0;
+  padding: 2px 14px;
+  border-radius: 1.1em;                 /* píldora en una línea; si parte en dos (letra muy grande), caja redondeada */
+  background: var(--tinta);
+  color: var(--blanco);
+  font-size: var(--letra-pequena);
+  font-weight: 800;
+}
+.mision-actual__texto { margin: 0; max-width: none; font-size: 1.5rem; font-weight: 800; line-height: 1.25; }
+.mision-actual__respuesta:empty { display: none; }
+/* Tras un acierto, la felicitación (que habla de la misión anterior) va ENCIMA de la misión nueva */
+.mision-actual--acierto .mision-actual__respuesta { order: -1; }
+.mision-actual__pista {
+  justify-self: start;
+  min-height: var(--toque);
+  padding: 6px 20px;
+  background: var(--blanco);
+  border-color: var(--tinta);
+  color: var(--tinta);
+}
+/* Con una pista o un «Casi» a la vista, el botón sobra: en móvil deja el sitio al mensaje */
+.mision-actual__pista--oculta { display: none; }
+.mision-actual--terminada { background: var(--verde-suave); border-color: var(--verde); }
+/* Con sitio a lo ancho, el botón de la pista va a la derecha del texto */
+@media (min-width: 600px) {
+  .mision-hueco { min-height: 16rem; }      /* misión + mensaje de título y 2 líneas, con Tabi */
+  .mision-actual { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 16px 20px 18px; }
+  .mision-actual__etiqueta { grid-column: 1 / -1; grid-row: 1; }
+  .mision-actual__texto { grid-column: 1; grid-row: 2; font-size: 1.6rem; }
+  .mision-actual__pista { grid-column: 2; grid-row: 2; }
+  .mision-actual__respuesta { grid-column: 1 / -1; grid-row: 3; }
+  .mision-actual--acierto .mision-actual__respuesta { grid-row: 1; }
+  .mision-actual--acierto .mision-actual__etiqueta { grid-row: 2; }
+  .mision-actual--acierto .mision-actual__texto,
+  .mision-actual--acierto .mision-actual__pista { grid-row: 3; }
+  /* aquí el botón escondido conserva su hueco, para que el texto no cambie de ancho */
+  .mision-actual__pista--oculta { display: inline-flex; visibility: hidden; }
+}
+@media (min-width: 900px) {
+  .mision-hueco { min-height: 14.25rem; }   /* con este ancho, los mensajes caben en una línea */
+}
+
+/* La lista de todas las misiones, con lo hecho marcado */
+.misiones-lista {
+  padding: 16px 18px;
+  background: var(--blanco);
+  border: 2px solid var(--azul-claro);
+  border-radius: var(--radio);
+}
+.misiones-lista__titulo { margin: 0 0 8px; font-size: 1.2rem; }
+.misiones-lista ol { margin: 0; padding: 0; list-style: none; }
+.mision {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: none;
+  padding: 7px 0;
+  line-height: 1.4;
+  color: var(--tinta-suave);
+}
+.mision__marca {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6em; height: 1.6em;
+  border: 2px solid var(--gris-borde);
+  border-radius: 50%;
+  background: var(--blanco);
+  color: var(--tinta-suave);
+  font-size: 0.9em;
+  font-weight: 800;
+  line-height: 1;
+}
+.mision__marca .icono { width: 1em; height: 1em; stroke-width: 4; }
+.mision--hecha { color: var(--verde-texto); }
+.mision--hecha .mision__marca { border-color: var(--verde-oscuro); background: var(--verde-oscuro); color: var(--blanco); }
+.mision--actual { color: var(--tinta); font-weight: 800; }
+.mision--actual .mision__marca { border-color: var(--tinta); background: var(--amarillo); color: var(--tinta); }
+
+
+/* 15. TEST ================================================================ */
+
+.test {
+  padding: 20px;
+  background: var(--blanco);
+  border: 2px solid var(--azul-claro);
+  border-radius: var(--radio);
+}
+.test__progreso { margin: 0 0 8px; font-size: var(--letra-pequena); font-weight: 800; color: var(--azul-oscuro); }
+.test__puntos { display: flex; gap: 5px; margin: 0 0 20px; }
+.test__punto { flex: 1 1 0; height: 10px; border-radius: 99px; background: var(--gris-suave); border: 1px solid var(--gris-borde); }
+.test__punto--hecho { background: var(--verde-oscuro); border-color: var(--verde-oscuro); }
+.test__punto--actual { background: var(--azul); border-color: var(--azul); }
+.test__pregunta { margin: 0 0 16px; font-size: 1.55rem; line-height: 1.25; }
+.test__dibujo { margin: 0 0 16px; }
+/* El dibujo de la pregunta (una imagen o tu propio HTML) va centrado y no pasa de 480 px */
+.test__dibujo > * { max-width: 480px; margin-left: auto; margin-right: auto; }
+.test__dibujo > svg { display: block; }
+.test__dibujo img { width: 100%; max-width: 420px; border-radius: var(--radio-medio); background: var(--crema-oscura); }
+.test__opciones { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.test__opcion {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  width: 100%;
+  min-height: 72px;
+  padding: 10px 16px;
+  border: 3px solid var(--azul-claro);
+  border-radius: var(--radio-medio);
+  background: var(--blanco);
+  box-shadow: 0 4px 0 var(--azul-claro);
+  color: var(--tinta);
+  font-size: var(--letra);
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.test__opcion:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--azul-claro); }
+.test__opcion-icono {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  background: var(--azul-suave);
+  font-size: 1.7rem;
+  line-height: 1;
+}
+.test__opcion-imagen { flex: none; width: 104px; height: 78px; object-fit: cover; border-radius: 12px; background: var(--crema-oscura); }
+.test__opcion-texto { flex: 1 1 5em; min-width: 0; }
+.test__opcion-estado { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: var(--letra-pequena); font-weight: 800; }
+.test__opcion-estado:empty { display: none; }
+.test__opcion-estado .icono { stroke-width: 3.4; }
+/* En móvil no cabe al lado del texto: «Correcta» / «Esta no» es una etiqueta montada sobre el
+   borde de arriba de la opción. No ocupa sitio: la opción no crece y las de debajo no se mueven
+   justo cuando se va a tocar otra vez. */
+@media (max-width: 599px) {
+  .test__opciones { gap: 16px; }        /* sitio para la etiqueta entre una opción y la siguiente */
+  .test__opcion-estado {
+    position: absolute;
+    top: 0; left: 12px;
+    transform: translateY(-62%);
+    padding: 0 10px;
+    border: 2px solid currentColor;
+    border-radius: 99px;
+    background: var(--blanco);
+    line-height: 1.15;
+  }
+}
+.test__opcion[disabled] { cursor: default; box-shadow: none; transform: none; }
+.test__opcion--correcta { border-color: var(--verde-oscuro); background: var(--verde-suave); color: var(--verde-texto); }
+.test__opcion--fallada { border-style: dashed; border-color: var(--gris-borde); background: var(--gris-suave); color: var(--tinta-suave); }
+.test__opcion--apagada { border-color: var(--gris-suave); color: var(--tinta-suave); }
+.test__respuesta:not(:empty) { margin-top: 16px; }
+.test__acciones { display: flex; justify-content: flex-end; margin-top: 16px; }
+.test__acciones:empty { display: none; }
+.test__final { text-align: center; }
+.test__final p { margin-left: auto; margin-right: auto; }
+@media (min-width: 700px) {
+  .test { padding: 28px; }
+}
+
+
+/* 16. MAQUETA DE TABLET =================================================== */
+
+/* Un marco de tablet que crece y encoge con el ancho disponible sin deformarse.
+   TODO se mide en «em»: comun.js pone el tamaño de letra de .tablet para que
+   el marco mida siempre 27 em de ancho en vertical y 42 em en horizontal.
+   La pantalla mide 25 × 36 em (vertical) o 40 × 25 em (horizontal).
+   Por defecto es VERTICAL en pantallas estrechas y HORIZONTAL desde 600 px.
+   .tablet--vertical y .tablet--horizontal fijan una de las dos: solo para dibujos. */
+.tablet {
+  --tf-ancho-em: 27;
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 1em;
+  background: #1B2340;
+  border-radius: 2.2em;
+  box-shadow: inset 0 0 0 0.16em #3B4775, 0 0.5em 1.4em rgba(27, 35, 64, 0.25);
+  color: var(--tinta);
+  font-size: 12px;                                         /* reserva sin JS */
+  font-size: min(16.3px, calc((100vw - 32px) / 27));
+  line-height: 1.3;
+  text-align: left;
+}
+.tablet::before {                       /* la cámara de delante */
+  content: "";
+  position: absolute;
+  top: 0.32em; left: 50%;
+  width: 0.38em; height: 0.38em;
+  margin-left: -0.19em;
+  border-radius: 50%;
+  background: #6C7BB3;
+}
+.tablet__pantalla {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 36em;
+  overflow: hidden;
+  background: var(--blanco);
+  border-radius: 0.9em;
+}
+.tablet p, .tablet li { max-width: none; }
+
+/* Barra de estado: hora, wifi y batería (la rellena comun.js si está vacía) */
+.tablet__estado {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 2.1em;
+  padding: 0 1em;
+  font-weight: 700;
+  line-height: 1;
+}
+.tablet__estado--clara { color: var(--blanco); }
+.tablet__iconos { display: flex; align-items: center; gap: 0.55em; }
+.tablet__wifi svg { display: block; width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+.tablet__wifi--no { opacity: 0.35; }
+.tablet__bateria { display: inline-flex; align-items: center; gap: 0.3em; }
+.tablet__bateria svg { display: block; width: 2em; height: 1.05em; }
+
+/* Zona donde cada lección monta su pantalla simulada */
+.tablet__contenido {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Barra de navegación: atrás, inicio y recientes (la rellena comun.js si está vacía) */
+.tablet__nav {
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 2em;
+  height: 4.7em;
+  background: var(--gris-suave);
+  border-top: 0.1em solid #D7DCE9;
+}
+.tablet__nav-boton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 5.6em;
+  padding: 0;
+  border: 0;
+  border-radius: 1.2em;
+  background: none;
+  color: var(--tinta);
+  font-size: 1em;
+  cursor: pointer;
+}
+.tablet__nav-boton svg { width: 2em; height: 2em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.tablet__nav-boton:active { background: rgba(27, 35, 64, 0.14); }
+/* En un móvil, 1 em de la maqueta son solo 12 px: los dibujos de los tres botones van algo
+   mayores para que se distingan bien (la zona táctil no cambia). */
+@media (max-width: 599px) {
+  .tablet__nav-boton svg { width: 2.6em; height: 2.6em; }
+}
+
+/* Horizontal (por defecto desde 600 px de ancho de ventana) */
+@media (min-width: 600px) {
+  .tablet { --tf-ancho-em: 42; max-width: 720px; font-size: min(17.14px, calc((100vw - 64px) / 42)); }
+  .tablet .tablet__pantalla { height: 25em; }
+  .tablet .tablet__nav { height: 4.4em; }
+}
+/* Orientación fija */
+.tablet.tablet--vertical { --tf-ancho-em: 27; max-width: 440px; }
+.tablet.tablet--vertical .tablet__pantalla { height: 36em; }
+.tablet.tablet--vertical .tablet__nav { height: 4.7em; }
+.tablet.tablet--horizontal { --tf-ancho-em: 42; max-width: 720px; }
+.tablet.tablet--horizontal .tablet__pantalla { height: 25em; }
+.tablet.tablet--horizontal .tablet__nav { height: 4.4em; }
+/* Blindaje: una maqueta QUE SE TOCA nunca va apaisada en un móvil (1 em valdría 8 px y
+   nada llegaría a 56 px). Las orientaciones fijas son para dibujos (role="img"). */
+@media (max-width: 599px) {
+  .tablet.tablet--horizontal:not([role="img"]) { --tf-ancho-em: 27; max-width: 440px; }
+  .tablet.tablet--horizontal:not([role="img"]) .tablet__pantalla { height: 36em; }
+  .tablet.tablet--horizontal:not([role="img"]) .tablet__nav { height: 4.7em; }
+}
+/* Foco del teclado dentro de la pantalla: va por DENTRO del elemento (la pantalla recorta
+   lo que se sale) y con un filo blanco, para que se vea también sobre fondos oscuros. */
+.tablet__pantalla :focus { outline-offset: -4px; box-shadow: inset 0 0 0 7px var(--blanco); }
+.tablet__pantalla :focus:not(:focus-visible) { box-shadow: none; }
+
+
+/* 17. FIN DE PRÁCTICA Y CELEBRACIÓN ======================================= */
+
+.fin-practica {
+  position: relative;
+  overflow: hidden;
+  max-width: 760px;
+  margin: 24px auto 0;
+  padding: 28px 20px 32px;
+  background: var(--blanco);
+  border: 3px solid var(--verde);
+  border-radius: 24px;
+  box-shadow: var(--sombra-fuerte);
+  text-align: center;
+  scroll-margin-top: 16px;
+  animation: aparecer 0.35s ease both;
+}
+.fin-practica .tabi { margin-bottom: 12px; }
+.fin-practica__titulo { margin: 0 0 0.3em; font-size: 2.1rem; color: var(--verde-texto); }
+.fin-practica__texto { margin: 0 auto 1.2em; }
+@media (max-width: 479px) {             /* en móvil: los dos botones, uno bajo otro e igual de anchos */
+  .fin-practica .botones { flex-direction: column; align-items: stretch; }
+  .fin-practica .boton--grande { padding-left: 20px; padding-right: 20px; }
+}
+
+/* Confeti suave (no aparece si el usuario pide menos movimiento) */
+.confeti { position: absolute; top: 0; right: 0; bottom: 0; left: 0; overflow: hidden; pointer-events: none; }
+.confeti i {
+  position: absolute;
+  top: -24px;
+  width: 10px; height: 16px;
+  border-radius: 3px;
+  opacity: 0.9;
+  animation: confeti-caer 2.6s cubic-bezier(0.3, 0.2, 0.6, 1) both;
+}
+@keyframes confeti-caer {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.95; }
+  100% { transform: translateY(520px) rotate(540deg); opacity: 0; }
+}
+
+
+/* 18. NAVEGACIÓN ENTRE LECCIONES ========================================== */
+
+.nav-leccion { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 48px 0 0; }
+.nav-leccion__enlace {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 76px;
+  padding: 12px 20px;
+  border: 2px solid var(--azul);
+  border-radius: var(--radio-medio);
+  background: var(--blanco);
+  box-shadow: 0 4px 0 var(--azul-claro);
+  color: var(--azul-oscuro);
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.nav-leccion__enlace:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--azul-claro); }
+.nav-leccion__enlace .icono { width: 1.5em; height: 1.5em; }
+.nav-leccion__textos { display: flex; flex-direction: column; min-width: 0; }
+.nav-leccion__sentido { font-size: var(--letra-pequena); }
+.nav-leccion__nombre { font-size: 1.25rem; font-weight: 800; }
+.nav-leccion__siguiente {
+  order: -1;                              /* en estrecho, lo siguiente va primero */
+  justify-content: space-between;
+  background: var(--azul);
+  box-shadow: 0 4px 0 var(--azul-sombra);
+  color: var(--blanco);
+}
+.nav-leccion__siguiente:active { box-shadow: 0 1px 0 var(--azul-sombra); }
+.nav-leccion__todas { justify-content: center; }
+@media (min-width: 860px) {
+  .nav-leccion { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; }
+  .nav-leccion__anterior { grid-column: 1; }
+  .nav-leccion__todas { grid-column: 2; }
+  .nav-leccion__siguiente { grid-column: 3; order: 0; text-align: right; }
+  .nav-leccion__siguiente .nav-leccion__textos { margin-left: auto; }
+  /* En la lección 1 no hay «anterior»: «Todas las lecciones» ocupa su sitio */
+  .nav-leccion--sin-anterior .nav-leccion__todas { grid-column: 1; justify-self: start; }
+}
+
+
+/* 19. MOVIMIENTO REDUCIDO E IMPRESIÓN ===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .confeti { display: none; }
+}
+
+@media print {
+  .cabecera, .pie, .nav-leccion, .boton-escuchar, .nota-voz, .saltar { display: none !important; }
+  body { background: #fff; }
+}

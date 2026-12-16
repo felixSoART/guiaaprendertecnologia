@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lección 6: Internet con Chrome · Tablet fácil</title>
+  <meta name="description" content="Qué es un navegador, cómo buscar algo en internet con Chrome, abrir una página, volver atrás y usar las pestañas.">
+  <meta name="theme-color" content="#1E4FD8">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/icono-180.png">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="stylesheet" href="../css/practicas/leccion-6.css">
+  <script src="../js/comun.js" defer></script>
+  <script src="../js/practicas/leccion-6.js" defer></script>
+</head>
+<body data-leccion="6">
+
+  <noscript>
+    <div class="sin-js">
+      <p><strong>Tablet fácil.</strong> Puedes leer la lección. La práctica y el botón «Escuchar» no funcionan en este navegador. <a href="../index.html">Volver al inicio</a></p>
+    </div>
+  </noscript>
+
+  <main id="contenido" class="contenedor">
+
+    <!-- PORTADA DE LA LECCIÓN -->
+    <header class="leccion-portada">
+      <div class="leccion-portada__texto">
+        <p class="leccion-portada__numero">Lección 6 de 8</p>
+        <h1 class="leccion-portada__titulo">Internet con Chrome</h1>
+        <p class="leccion-portada__entrada">En internet puedes buscar casi de todo. Para entrar, tu tablet tiene que estar conectada al wifi (se dice «güifi»).</p>
+        <div class="aprenderas">
+          <h2 class="aprenderas__titulo">En esta lección aprenderás</h2>
+          <ul>
+            <li>Qué es un navegador.</li>
+            <li>A buscar algo en internet.</li>
+            <li>A abrir una página y a volver atrás.</li>
+            <li>A usar las pestañas.</li>
+          </ul>
+        </div>
+      </div>
+      <img class="ilustracion leccion-portada__imagen" src="../assets/img/leccion-6.jpg" width="1200" height="800"
+           alt="Unas manos sujetan una tablet con una barra para buscar. Al lado hay una lupa y un globo del mundo.">
+    </header>
+
+    <!-- PASOS -->
+    <ol class="pasos" role="list">
+
+      <!-- Paso 1 -->
+      <li class="paso">
+        <h2 class="paso__titulo">¿Qué es Chrome?</h2>
+        <div class="paso__texto">
+          <p>Internet es como una biblioteca enorme, con páginas de todo el mundo.</p>
+          <p>Para verlas hace falta un <strong>navegador</strong>: una app (se dice «ap») que te enseña esas páginas.</p>
+          <p>En la mayoría de las tablets, el navegador se llama <strong>Chrome</strong> (se dice «crom»).</p>
+          <p class="aviso aviso--ipad"><strong>En iPad.</strong> El navegador se llama Safari. Su dibujo es una brújula.</p>
+        </div>
+        <figure class="paso__dibujo">
+          <svg viewBox="0 0 360 250" role="img" aria-label="La pantalla de una tablet con tres apps: Cámara, Chrome y Fotos. La de Chrome tiene el dibujo de un globo del mundo y está rodeada con un aro amarillo.">
+            <rect x="10" y="10" width="340" height="230" rx="22" fill="#1B2340"/>
+            <rect x="12.5" y="12.5" width="335" height="225" rx="20" fill="none" stroke="#3B4775" stroke-width="2"/>
+            <circle cx="180" cy="19.5" r="2.6" fill="#6C7BB3"/>
+            <rect x="26" y="28" width="308" height="194" rx="10" fill="#E8EEFF"/>
+            <!-- fondo de pantalla -->
+            <path d="M26 172c52-22 92 10 142-4s82-22 166-6v50a10 10 0 0 1-10 10H36a10 10 0 0 1-10-10z" fill="#C9D6F7"/>
+            <path d="M26 196c62-16 102 10 152 0s92-14 156-4v20a10 10 0 0 1-10 10H36a10 10 0 0 1-10-10z" fill="#AFC2F2"/>
+            <g font-size="20" font-weight="800" fill="#1B2340" text-anchor="middle">
+              <!-- Cámara -->
+              <rect x="49" y="52" width="62" height="62" rx="16" fill="#fff"/>
+              <rect x="71" y="66" width="18" height="10" rx="3" fill="#465070"/>
+              <rect x="62" y="72" width="36" height="26" rx="6" fill="#465070"/>
+              <circle cx="80" cy="85" r="8.5" fill="#E8EEFF"/><circle cx="80" cy="85" r="4.5" fill="#465070"/>
+              <text x="80" y="143">Cámara</text>
+              <!-- Chrome: un globo del mundo (icono genérico) con aro amarillo -->
+              <rect x="142" y="45" width="76" height="76" rx="21" fill="none" stroke="#FFB703" stroke-width="5"/>
+              <rect x="149" y="52" width="62" height="62" rx="16" fill="#fff"/>
+              <circle cx="180" cy="83" r="20" fill="#BFD4FF" stroke="#1E4FD8" stroke-width="4"/>
+              <ellipse cx="180" cy="83" rx="8.5" ry="20" fill="none" stroke="#1E4FD8" stroke-width="3"/>
+              <path d="M160 83h40" fill="none" stroke="#1E4FD8" stroke-width="3"/>
+              <text x="180" y="143">Chrome</text>
+              <!-- Fotos -->
+              <rect x="249" y="52" width="62" height="62" rx="16" fill="#fff"/>
+              <rect x="260" y="64" width="40" height="38" rx="7" fill="#BFD4FF"/>
+              <circle cx="271" cy="75" r="5" fill="#FFB703"/>
+              <path d="M263 102l12-16 8 9 6-7 10 14z" fill="#2E9E5B"/>
+              <text x="280" y="143">Fotos</text>
+            </g>
+          </svg>
+          <figcaption>En tu tablet, el dibujo de Chrome es un círculo de colores con el centro azul.</figcaption>
+        </figure>
+      </li>
+
+      <!-- Paso 2 -->
+      <li class="paso">
+        <h2 class="paso__titulo">Buscar</h2>
+        <div class="paso__texto">
+          <p>Abre Chrome y toca la barra larga de arriba: saldrá el teclado.</p>
+          <p>Escribe lo que buscas, por ejemplo «receta de tortilla».</p>
+          <p>Después pulsa la tecla <span class="tecla">Intro</span>, a la derecha del teclado.</p>
+          <p class="aviso aviso--truco"><strong>Truco.</strong> No hace falta escribirlo perfecto. Chrome lo entiende igual.</p>
+        </div>
+        <figure class="paso__dibujo">
+          <svg viewBox="0 0 360 270" role="img" aria-label="Chrome abierto en una tablet. Arriba, la barra larga está rodeada de amarillo y dentro pone: receta de tortilla. Abajo está el teclado. La tecla Intro, a la derecha, tiene una flecha doblada y está pintada de amarillo.">
+            <rect x="10" y="10" width="340" height="250" rx="22" fill="#1B2340"/>
+            <rect x="12.5" y="12.5" width="335" height="245" rx="20" fill="none" stroke="#3B4775" stroke-width="2"/>
+            <circle cx="180" cy="19.5" r="2.6" fill="#6C7BB3"/>
+            <rect x="26" y="28" width="308" height="214" rx="10" fill="#E8EEFF"/>
+            <!-- la barra, resaltada -->
+            <path d="M36 28h288a10 10 0 0 1 10 10v54H26V38a10 10 0 0 1 10-10z" fill="#fff"/>
+            <rect x="40" y="38" width="280" height="44" rx="22" fill="#fff" stroke="#FFB703" stroke-width="5"/>
+            <circle cx="62" cy="58" r="8" fill="none" stroke="#465070" stroke-width="3.5"/>
+            <path d="M68 64l7 7" fill="none" stroke="#465070" stroke-width="3.5" stroke-linecap="round"/>
+            <text x="84" y="67" font-size="20" font-weight="700" fill="#1B2340">receta de tortilla<tspan fill="#1E4FD8" font-weight="400">|</tspan></text>
+            <!-- el teclado -->
+            <path d="M26 124h308v108a10 10 0 0 1-10 10H36a10 10 0 0 1-10-10z" fill="#C9D3F0"/>
+            <g fill="none" stroke="#fff" stroke-width="28" stroke-dasharray="22 4">
+              <path d="M34 146h256"/>
+              <path d="M34 180h256"/>
+              <path d="M70 214h152"/>
+            </g>
+            <rect x="296" y="132" width="30" height="28" rx="5" fill="#AFC2F2"/>
+            <rect x="34" y="200" width="30" height="28" rx="5" fill="#AFC2F2"/>
+            <!-- la tecla Intro, resaltada, y su rótulo -->
+            <rect x="295" y="165" width="32" height="30" rx="7" fill="#FFB703" stroke="#1B2340" stroke-width="2.5"/>
+            <path d="M319 173v8h-15m5-5-5 5 5 5" fill="none" stroke="#1B2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="234" y="200" width="92" height="30" rx="15" fill="#FFB703"/>
+            <text x="280" y="222" font-size="20" font-weight="800" fill="#1B2340" text-anchor="middle">Intro</text>
+          </svg>
+          <figcaption>La tecla Intro es una flecha doblada, una lupa o la palabra «Ir».</figcaption>
+        </figure>
+      </li>
+
+      <!-- Paso 3 -->
+      <li class="paso">
+        <h2 class="paso__titulo">Elegir una página</h2>
+        <div class="paso__texto">
+          <p>Sale una lista de páginas que hablan de eso.</p>
+          <p>Cada una tiene un título en letra más grande. Toca el que te interese y se abrirá esa página.</p>
+          <p class="aviso aviso--ojo"><strong>Ojo.</strong> Los primeros a veces son anuncios: llevan la palabra «Patrocinado». Mejor elige los de debajo.</p>
+        </div>
+        <figure class="paso__dibujo">
+          <svg viewBox="0 0 360 300" role="img" aria-label="Una lista de páginas en Chrome. La primera lleva la etiqueta Patrocinado: es un anuncio. Un dedo toca el título de la segunda, que pone: Tortilla de patatas.">
+            <rect x="10" y="10" width="340" height="280" rx="22" fill="#1B2340"/>
+            <rect x="12.5" y="12.5" width="335" height="275" rx="20" fill="none" stroke="#3B4775" stroke-width="2"/>
+            <circle cx="180" cy="19.5" r="2.6" fill="#6C7BB3"/>
+            <rect x="26" y="28" width="308" height="244" rx="10" fill="#E8EEFF"/>
+            <!-- la barra, con lo que se ha buscado -->
+            <path d="M36 28h288a10 10 0 0 1 10 10v42H26V38a10 10 0 0 1 10-10z" fill="#fff"/>
+            <rect x="40" y="37" width="280" height="34" rx="17" fill="#EEF1F7" stroke="#B9C2D8" stroke-width="2"/>
+            <circle cx="60" cy="53" r="6.5" fill="none" stroke="#465070" stroke-width="3"/>
+            <path d="M65 58l6 6" fill="none" stroke="#465070" stroke-width="3" stroke-linecap="round"/>
+            <rect x="80" y="49" width="124" height="10" rx="5" fill="#8B93AD"/>
+            <!-- primer resultado: un anuncio -->
+            <rect x="36" y="88" width="288" height="82" rx="12" fill="#fff"/>
+            <rect x="46" y="96" width="146" height="30" rx="8" fill="#FFE9E1" stroke="#F28B6E" stroke-width="2.5"/>
+            <text x="119" y="118" font-size="20" font-weight="800" fill="#8A2A10" text-anchor="middle">Patrocinado</text>
+            <rect x="46" y="136" width="190" height="10" rx="5" fill="#1E4FD8"/>
+            <rect x="46" y="153" width="240" height="8" rx="4" fill="#C3CADB"/>
+            <!-- segundo resultado: el que se toca -->
+            <rect x="36" y="180" width="288" height="84" rx="12" fill="#fff" stroke="#FFB703" stroke-width="5"/>
+            <text x="48" y="211" font-size="20" font-weight="800" fill="#173FB0">Tortilla de patatas</text>
+            <rect x="48" y="224" width="200" height="8" rx="4" fill="#C3CADB"/>
+            <rect x="48" y="240" width="150" height="8" rx="4" fill="#C3CADB"/>
+            <!-- el dedo -->
+            <g transform="translate(270 208) rotate(-32)">
+              <path d="M-15 130V15a15 15 0 0 1 30 0v115" fill="#fff" stroke="#1B2340" stroke-width="3"/>
+              <path d="M-8 17a8 8 0 0 1 16 0" fill="none" stroke="#1B2340" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <figcaption>El primero es un anuncio. El segundo, no.</figcaption>
+        </figure>
+      </li>
+
+      <!-- Paso 4: dos acciones, un párrafo para cada una -->
+      <li class="paso">
+        <h2 class="paso__titulo">Leer y volver</h2>
+        <div class="paso__texto">
+          <p><strong>Leer.</strong> La página sigue por abajo. Para verla, desliza el dedo hacia arriba.</p>
+          <p><strong>Volver.</strong> Toca la flecha de arriba a la izquierda y vuelves a la lista. También sirve el botón Atrás de la tablet.</p>
+          <p class="aviso aviso--truco"><strong>Truco.</strong> ¿Te has perdido? Toca Atrás las veces que haga falta. No se rompe nada.</p>
+        </div>
+        <figure class="paso__dibujo">
+          <svg class="l6-animado" viewBox="0 0 360 300" role="img" aria-label="Una página abierta en Chrome. Arriba a la izquierda, la flecha Atrás está rodeada de amarillo. A la derecha, un dedo sube por la pantalla: así se desliza para leer lo que hay más abajo.">
+            <rect x="10" y="10" width="340" height="280" rx="22" fill="#1B2340"/>
+            <rect x="12.5" y="12.5" width="335" height="275" rx="20" fill="none" stroke="#3B4775" stroke-width="2"/>
+            <circle cx="180" cy="19.5" r="2.6" fill="#6C7BB3"/>
+            <rect x="26" y="28" width="308" height="244" rx="10" fill="#E8EEFF"/>
+            <!-- arriba: la flecha Atrás (resaltada), su rótulo y la barra -->
+            <path d="M36 28h288a10 10 0 0 1 10 10v42H26V38a10 10 0 0 1 10-10z" fill="#fff"/>
+            <circle cx="56" cy="54" r="17" fill="#fff" stroke="#FFB703" stroke-width="5"/>
+            <path d="M65 54H48m7-7-7 7 7 7" fill="none" stroke="#1B2340" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="82" y="39" width="76" height="30" rx="15" fill="#FFB703"/>
+            <text x="120" y="61" font-size="20" font-weight="800" fill="#1B2340" text-anchor="middle">Atrás</text>
+            <rect x="168" y="37" width="152" height="34" rx="17" fill="#EEF1F7" stroke="#B9C2D8" stroke-width="2"/>
+            <rect x="184" y="49" width="92" height="10" rx="5" fill="#8B93AD"/>
+            <!-- la página: sigue por abajo -->
+            <path d="M48 88h170a12 12 0 0 1 12 12v172H36V100a12 12 0 0 1 12-12z" fill="#fff"/>
+            <rect x="48" y="100" width="150" height="12" rx="6" fill="#1B2340"/>
+            <rect x="48" y="122" width="170" height="84" rx="10" fill="#FFF3CF"/>
+            <ellipse cx="133" cy="174" rx="60" ry="20" fill="#fff" stroke="#C9D3F0" stroke-width="2"/>
+            <ellipse cx="133" cy="168" rx="44" ry="17" fill="#D99A00"/>
+            <ellipse cx="133" cy="162" rx="44" ry="17" fill="#FFB703"/>
+            <g fill="#C3CADB">
+              <rect x="48" y="218" width="170" height="8" rx="4"/>
+              <rect x="48" y="234" width="150" height="8" rx="4"/>
+              <rect x="48" y="250" width="170" height="8" rx="4"/>
+            </g>
+            <!-- el gesto: el dedo sube -->
+            <rect x="238" y="92" width="92" height="30" rx="15" fill="#FFB703"/>
+            <text x="284" y="114" font-size="20" font-weight="800" fill="#1B2340" text-anchor="middle">Desliza</text>
+            <path d="M258 238v-96m-13 14 13-14 13 14" fill="none" stroke="#1E4FD8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <g transform="translate(302 204)">
+              <g class="l6-dedo">
+                <path d="M-15 190V15a15 15 0 0 1 30 0v175" fill="#fff" stroke="#1B2340" stroke-width="3"/>
+                <path d="M-8 17a8 8 0 0 1 16 0" fill="none" stroke="#1B2340" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+            </g>
+          </svg>
+          <figcaption>Sube el dedo para ver lo de abajo.</figcaption>
+        </figure>
+      </li>
+
+      <!-- Paso 5 -->
+      <li class="paso">
+        <h2 class="paso__titulo">Las pestañas</h2>
+        <div class="paso__texto">
+          <p>Cada <strong>pestaña</strong> es una página abierta, como las hojas de una carpeta.</p>
+          <p>El <span class="tecla"><span aria-hidden="true">+</span><span class="oculto-visual">signo más</span></span> abre una pestaña nueva.</p>
+          <p>La <span class="tecla"><span aria-hidden="true">×</span><span class="oculto-visual">equis</span></span> cierra la que ya no quieras.</p>
+          <p class="aviso aviso--truco"><strong>Truco.</strong> Para empezar, con una pestaña te basta.</p>
+        </div>
+        <figure class="paso__dibujo">
+          <svg viewBox="0 0 360 292" role="img" aria-label="La parte de arriba de Chrome, con dos pestañas: Tortilla y Tiempo. La equis de la primera pestaña tiene el rótulo Cerrar. El signo más, a la derecha de las pestañas, tiene el rótulo Nueva.">
+            <rect x="10" y="52" width="340" height="230" rx="22" fill="#1B2340"/>
+            <rect x="12.5" y="54.5" width="335" height="225" rx="20" fill="none" stroke="#3B4775" stroke-width="2"/>
+            <circle cx="180" cy="61.5" r="2.6" fill="#6C7BB3"/>
+            <rect x="26" y="70" width="308" height="194" rx="10" fill="#E8EEFF"/>
+            <!-- fila de pestañas -->
+            <path d="M36 70h288a10 10 0 0 1 10 10v38H26V80a10 10 0 0 1 10-10z" fill="#C9D6F7"/>
+            <path d="M32 118V88a12 12 0 0 1 12-12h120a12 12 0 0 1 12 12v30z" fill="#fff"/>
+            <text x="44" y="105" font-size="20" font-weight="800" fill="#1B2340">Tortilla</text>
+            <path d="M180 118V88a12 12 0 0 1 12-12h78a12 12 0 0 1 12 12v30z" fill="#E8EEFF"/>
+            <text x="192" y="105" font-size="20" font-weight="700" fill="#465070">Tiempo</text>
+            <!-- la × y el +, resaltados -->
+            <circle cx="150" cy="97" r="16" fill="#fff" stroke="#FFB703" stroke-width="5"/>
+            <path d="M144 91l12 12m0-12-12 12" fill="none" stroke="#1B2340" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="306" cy="97" r="16" fill="#fff" stroke="#FFB703" stroke-width="5"/>
+            <path d="M306 89v16m-8-8h16" fill="none" stroke="#1B2340" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- flecha atrás y barra -->
+            <rect x="26" y="118" width="308" height="40" fill="#fff"/>
+            <path d="M56 138H42m6-6-6 6 6 6" fill="none" stroke="#465070" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="68" y="124" width="254" height="28" rx="14" fill="#EEF1F7" stroke="#B9C2D8" stroke-width="2"/>
+            <rect x="84" y="133" width="110" height="10" rx="5" fill="#8B93AD"/>
+            <!-- la página -->
+            <rect x="40" y="172" width="150" height="12" rx="6" fill="#1B2340"/>
+            <rect x="40" y="194" width="120" height="58" rx="10" fill="#FFF3CF"/>
+            <ellipse cx="100" cy="229" rx="42" ry="13" fill="#fff" stroke="#C9D3F0" stroke-width="2"/>
+            <ellipse cx="100" cy="225" rx="30" ry="11" fill="#D99A00"/>
+            <ellipse cx="100" cy="221" rx="30" ry="11" fill="#FFB703"/>
+            <g fill="#C3CADB">
+              <rect x="174" y="198" width="146" height="8" rx="4"/>
+              <rect x="174" y="214" width="120" height="8" rx="4"/>
+              <rect x="174" y="230" width="146" height="8" rx="4"/>
+              <rect x="174" y="246" width="96" height="8" rx="4"/>
+            </g>
+            <!-- rótulos -->
+            <path class="marca-linea" d="M150 36v42"/>
+            <path class="marca-linea" d="M306 36v42"/>
+            <rect x="107" y="4" width="86" height="32" rx="16" fill="#FFB703"/>
+            <text x="150" y="27" font-size="20" font-weight="800" fill="#1B2340" text-anchor="middle">Cerrar</text>
+            <rect x="264" y="4" width="84" height="32" rx="16" fill="#FFB703"/>
+            <text x="306" y="27" font-size="20" font-weight="800" fill="#1B2340" text-anchor="middle">Nueva</text>
+          </svg>
+          <figcaption>Las pestañas están arriba. Toca una para ver su página.</figcaption>
+        </figure>
+      </li>
+
+    </ol>
+
+    <!-- RECUERDA -->
+    <section class="recuerda" aria-labelledby="recuerda-titulo">
+      <h2 class="recuerda__titulo" id="recuerda-titulo">Recuerda</h2>
+      <ol class="recuerda__lista" role="list">
+        <li>Para buscar: toca la barra de arriba, escribe y pulsa Intro.</li>
+        <li>Si pone «Patrocinado», es un anuncio.</li>
+        <li>La flecha Atrás te devuelve a la página de antes.</li>
+      </ol>
+    </section>
+
+    <!-- PRÁCTICA -->
+    <section class="practica" id="practica" aria-labelledby="practica-titulo">
+      <p class="practica__etiqueta">Práctica</p>
+      <h2 class="practica__titulo" id="practica-titulo">Busca en internet</h2>
+      <p class="practica__entrada">Haz cada misión en esta tablet de mentira. Si fallas, no pasa nada.</p>
+
+      <!-- TF.crearMisiones pone la misión actual arriba de esta zona y la lista debajo -->
+      <div class="practica__zona" id="l6-zona">
+        <div class="tablet" id="l6-tablet">
+          <div class="tablet__pantalla">
+            <div class="tablet__estado"></div>
+            <div class="tablet__contenido l6-chrome">
+
+              <!-- Fila de pestañas: la ×, solo en la pestaña que está delante -->
+              <div class="l6-pestanas">
+                <div class="l6-pestana l6-pestana--activa" id="l6-pestana-1">
+                  <button type="button" class="l6-pestana__nombre" data-l6="pestana" aria-current="true"><span class="l6-pestana__texto"><span class="oculto-visual">Pestaña: </span><span id="l6-nombre-1">Inicio</span></span></button>
+                  <button type="button" class="l6-pestana__cerrar" data-l6="cerrar" aria-label="Cerrar la pestaña"><svg class="l6-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg></button>
+                </div>
+                <div class="l6-pestana" id="l6-pestana-2" hidden>
+                  <button type="button" class="l6-pestana__nombre" data-l6="pestana"><span class="l6-pestana__texto"><span class="oculto-visual">Pestaña: </span>Nueva</span></button>
+                  <button type="button" class="l6-pestana__cerrar" data-l6="cerrar" aria-label="Cerrar la pestaña nueva"><svg class="l6-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg></button>
+                </div>
+                <button type="button" class="l6-mas" data-l6="mas" aria-label="Pestaña nueva"><svg class="l6-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4.5v15m-7.5-7.5h15"/></svg></button>
+              </div>
+
+              <!-- Flecha atrás y barra -->
+              <div class="l6-barra-fila">
+                <button type="button" class="l6-atras l6-atras--apagada" id="l6-atras" data-l6="atras" aria-label="Atrás"><svg class="l6-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 12h-15m6.5-6.5L4.5 12l6.5 6.5"/></svg></button>
+                <button type="button" class="l6-barra l6-barra--vacia" id="l6-barra" data-l6="barra" aria-label="Barra para buscar">
+                  <svg class="l6-icono l6-barra__lupa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/></svg>
+                  <span class="l6-barra__texto" id="l6-barra-texto">Busca en internet</span>
+                  <span class="l6-barra__cursor" aria-hidden="true"></span>
+                </button>
+              </div>
+
+              <!-- La página: solo se ve una de estas vistas cada vez -->
+              <div class="l6-pagina" id="l6-pagina" tabindex="-1">
+
+                <div class="l6-vista l6-inicio" data-vista="inicio">
+                  <svg class="l6-inicio__dibujo" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                    <circle cx="24" cy="24" r="19" fill="#BFD4FF" stroke="#1E4FD8" stroke-width="3.5"/>
+                    <ellipse cx="24" cy="24" rx="8" ry="19" fill="none" stroke="#1E4FD8" stroke-width="2.6"/>
+                    <path d="M5 24h38" fill="none" stroke="#1E4FD8" stroke-width="2.6"/>
+                  </svg>
+                  <p class="l6-inicio__texto">¿Qué quieres buscar?</p>
+                </div>
+
+                <div class="l6-vista l6-sugerencias" data-vista="sugerencias" hidden>
+                  <p class="l6-sugerencias__titulo">Aquí no hace falta escribir. Elige una búsqueda:</p>
+                  <div class="l6-sugerencias__lista">
+                    <button type="button" class="l6-sugerencia" data-l6="sugerencia" data-busqueda="receta de tortilla"><svg class="l6-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/></svg><span class="l6-sugerencia__texto">receta de tortilla</span></button>
+                    <button type="button" class="l6-sugerencia" data-l6="sugerencia" data-busqueda="el tiempo mañana"><svg class="l6-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/></svg><span class="l6-sugerencia__texto">el tiempo mañana</span></button>
+                    <button type="button" class="l6-sugerencia" data-l6="sugerencia" data-busqueda="fotos de gatos"><svg class="l6-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/></svg><span class="l6-sugerencia__texto">fotos de gatos</span></button>
+                  </div>
+                </div>
+
+                <div class="l6-vista l6-resultados" data-vista="resultados" hidden>
+                  <button type="button" class="l6-resultado" data-l6="resultado" data-anuncio>
+                    <span class="l6-resultado__cabecera"><span class="l6-resultado__etiqueta">Patrocinado</span><span class="l6-resultado__titulo">Paraguas en oferta</span></span>
+                    <span class="l6-resultado__texto">Compra hoy tu paraguas nuevo.</span>
+                  </button>
+                  <button type="button" class="l6-resultado" data-l6="resultado">
+                    <span class="l6-resultado__cabecera"><span class="l6-resultado__titulo">El tiempo en tu ciudad</span></span>
+                    <span class="l6-resultado__texto">Mira si mañana hará sol o lloverá.</span>
+                  </button>
+                  <div class="l6-relleno" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                </div>
+
+                <div class="l6-vista l6-web" data-vista="web" hidden>
+                  <p class="l6-web__titulo">El tiempo en tu ciudad</p>
+                  <div class="l6-web__caja">
+                    <svg class="l6-web__sol" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                      <g fill="none" stroke="#D99A00" stroke-width="3.4" stroke-linecap="round"><path d="M24 3v6M24 39v6M3 24h6M39 24h6M9.2 9.2l4.2 4.2M34.6 34.6l4.2 4.2M9.2 38.8l4.2-4.2M34.6 13.4l4.2-4.2"/></g>
+                      <circle cx="24" cy="24" r="10.5" fill="#FFB703" stroke="#D99A00" stroke-width="2"/>
+                    </svg>
+                    <p class="l6-web__dato"><strong>Mañana: sol</strong><span>22 grados</span></p>
+                  </div>
+                  <div class="l6-relleno" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>

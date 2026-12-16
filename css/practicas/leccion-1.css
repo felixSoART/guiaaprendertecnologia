@@ -1,0 +1,185 @@
+/* ==========================================================================
+   LECCIÓN 1 «Conoce tu tablet» — estilos propios
+   Todas las clases empiezan por «l1-» para no chocar con otras lecciones.
+   Dentro de una maqueta .tablet todo se mide en em (ver estilos.css, punto 16).
+   ========================================================================== */
+
+/* Maquetas pequeñas usadas como dibujo en los pasos 4 y 5 */
+.l1-mini { width: 100%; max-width: 280px; }
+@media (min-width: 600px) {
+  .l1-mini { max-width: 320px; }
+}
+
+/* MOVIMIENTO: nada se mueve sin parar. Los dibujos animados llevan la clase .l1-animado;
+   leccion-1.js les pone .l1-animado--en-marcha cuando entran en pantalla, y entonces
+   la animación se repite 3 veces y se para. */
+
+
+/* PASO 4: pantalla de bloqueo ------------------------------------------- */
+
+.l1-bloqueo { background: linear-gradient(165deg, #3466EC 0%, #1E4FD8 45%, #6A3CC0 100%); color: #fff; }
+.l1-bloqueo__contenido { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.l1-bloqueo__candado { width: 2.6em; height: 2.6em; margin-top: 3.2em; }
+.l1-bloqueo__hora { margin: 0.1em 0 0; font-size: 6.4em; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+.l1-bloqueo__fecha { margin: 0; font-size: 1.6em; font-weight: 600; }
+.l1-bloqueo__desliza {
+  position: absolute;
+  left: 0; right: 0; bottom: 1.4em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2em;
+  font-size: 1.6em;
+  font-weight: 700;
+}
+.l1-bloqueo__flecha {
+  width: 2.4em; height: 2.4em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.l1-animado--en-marcha .l1-bloqueo__flecha { animation: l1-flecha 2.4s ease-in-out 3; }
+/* El «dedo»: un redondel que sube, para enseñar el gesto */
+.l1-bloqueo__dedo {
+  position: absolute;
+  left: 50%; bottom: 3.4em;
+  width: 2.8em; height: 2.8em;
+  margin-left: -1.4em;
+  border: 0.16em solid #fff;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+}
+.l1-animado--en-marcha .l1-bloqueo__dedo { animation: l1-deslizar 2.4s ease-in-out 3; }
+/* Recorrido corto: el redondel se apaga antes de llegar a la fecha y a la hora */
+@keyframes l1-deslizar {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 1; }
+  60% { transform: translateY(-2.6em); opacity: 1; }
+  85%, 100% { transform: translateY(-3.6em); opacity: 0; }
+}
+@keyframes l1-flecha {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.3em); }
+}
+
+
+/* PASO 5: batería y cargador -------------------------------------------- */
+
+.l1-carga { margin-bottom: 7em; }                 /* sitio para el cable */
+.l1-carga__pantalla { background: #F3F6FF; }
+/* aro amarillo alrededor de la pila de la barra de estado */
+.l1-carga .tablet__bateria { position: relative; }
+.l1-carga .tablet__bateria::after {
+  content: "";
+  position: absolute;
+  top: -0.42em; right: -0.5em; bottom: -0.42em; left: -0.32em;
+  border: 0.22em solid var(--amarillo);
+  border-radius: 1em;
+}
+.l1-carga__contenido { display: flex; flex-direction: column; align-items: center; }
+/* la «lupa»: la misma pila, en grande */
+.l1-carga__lupa {
+  position: relative;
+  align-self: flex-end;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
+  width: 11.5em; height: 11.5em;
+  margin: 1.1em 1em 0 0;
+  border: 0.45em solid var(--amarillo);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0.4em 1em rgba(27, 35, 64, 0.18);
+}
+.l1-carga__lupa::before {                         /* pico que señala a la pila pequeña */
+  content: "";
+  position: absolute;
+  top: -1.55em; right: 2.3em;
+  border: 0.75em solid transparent;
+  border-bottom-color: var(--amarillo);
+}
+.l1-carga__lupa svg { width: 6em; height: 3.2em; }
+.l1-carga__lupa span { font-size: 2.3em; font-weight: 800; line-height: 1; color: var(--coral-texto); }
+.l1-carga__texto { margin: 1.3em 0 0; font-size: 1.75em; font-weight: 800; text-align: center; }
+.l1-carga__rayo {
+  position: absolute;
+  left: 50%; bottom: 1.4em;
+  width: 6em; height: 6em;
+  margin-left: -3em;
+}
+.l1-animado--en-marcha .l1-carga__rayo { animation: l1-latir 1.8s ease-in-out 3; }
+.l1-carga__cable {
+  position: absolute;
+  left: 50%; top: 100%;
+  width: 12em; height: 8em;
+  margin: -0.55em 0 0 -3em;
+}
+@keyframes l1-latir {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+
+/* PRÁCTICA «Toca la parte» ---------------------------------------------- */
+
+.l1-dibujo {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  background: var(--blanco);
+  border: 2px solid var(--azul-claro);
+  border-radius: var(--radio);
+  cursor: pointer;
+}
+.l1-dibujo svg { display: block; width: 100%; height: auto; }
+
+/* Cada parte es un botón invisible y generoso (56 px o más) encima del dibujo.
+   Se colocan por su centro, en % del dibujo, para que crezcan con él. */
+.l1-parte {
+  position: absolute;
+  min-width: 56px;
+  min-height: 56px;
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: 18px;
+  background: transparent;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+/* La zona de la pantalla ocupa TODA la pantalla dibujada (60 % × 64 % del dibujo).
+   Las otras zonas quedan fuera de ella, sin pisarla, y van por encima (z-index). */
+.l1-parte--pantalla  { left: 46.25%; top: 50%;    width: 60%; height: 64%; z-index: 0; border-radius: 8px; }
+.l1-parte--camara    { left: 46.25%; top: 11%;    width: 20%; height: 14%; z-index: 1; border-radius: 50%; }
+.l1-parte--encendido { left: 86.5%;  top: 23%;    width: 20%; height: 16%; z-index: 1; }
+.l1-parte--volumen   { left: 86.5%;  top: 45%;    width: 20%; height: 20%; z-index: 1; }
+.l1-parte--puerto    { left: 46.25%; top: 89.5%;  width: 24%; height: 15%; z-index: 1; }
+
+.l1-parte:active { border-color: var(--amarillo); background: rgba(255, 183, 3, 0.25); }
+.l1-parte--casi { border-color: var(--coral); background: rgba(242, 139, 110, 0.2); }
+.l1-parte--hecha { border-color: var(--verde); background: rgba(46, 158, 91, 0.16); }
+.l1-parte__check {
+  position: absolute;
+  left: 50%; top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px; height: 40px;
+  margin: -20px 0 0 -20px;
+  border: 3px solid var(--blanco);
+  border-radius: 50%;
+  background: var(--verde-oscuro);
+  color: var(--blanco);
+  animation: l1-salir 0.3s ease both;
+}
+.l1-parte__check .icono { width: 22px; height: 22px; stroke-width: 3.6; }
+/* En los botones del borde, la marca va sobre el botón dibujado (está a la izquierda de su zona) */
+.l1-parte--encendido .l1-parte__check, .l1-parte--volumen .l1-parte__check { left: 36%; }
+@keyframes l1-salir {
+  from { transform: scale(0.4); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}

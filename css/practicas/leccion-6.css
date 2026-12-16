@@ -1,0 +1,230 @@
+/* ==========================================================================
+   LECCIÓN 6 «Internet con Chrome» — estilos propios
+   Todas las clases empiezan por «l6-» para no chocar con otras lecciones.
+   Dentro de la maqueta .tablet todo se mide en em (ver estilos.css, punto 16).
+   ========================================================================== */
+
+
+/* PASO 4: el dedo que sube -------------------------------------------------
+   Nada se mueve sin parar: leccion-6.js pone .l6-animado--en-marcha cuando el
+   dibujo entra en pantalla, y el dedo sube 3 veces y se para. */
+
+.l6-animado--en-marcha .l6-dedo { animation: l6-subir 2.6s ease-in-out 3; }
+@keyframes l6-subir {
+  0%, 12% { transform: translateY(0); opacity: 1; }
+  60%, 78% { transform: translateY(-62px); opacity: 1; }
+  88% { transform: translateY(-62px); opacity: 0; }
+  94% { transform: translateY(0); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+
+/* PRÁCTICA «Busca en internet»: un navegador de mentira -------------------
+   De arriba abajo: fila de pestañas, fila de la barra y la página.
+   Cada botón mide 4,7 em o más (56 px en el móvil más pequeño) y no toca a otro. */
+
+.l6-chrome { display: flex; flex-direction: column; background: #fff; }
+
+.l6-chrome button { font-size: 1em; line-height: 1.25; cursor: pointer; -webkit-user-select: none; user-select: none; }
+.l6-chrome button:active { background-color: rgba(27, 35, 64, 0.12); }
+
+/* Iconos de línea (×, +, flecha, lupa) */
+.l6-icono {
+  flex: none;
+  display: block;
+  width: 2.2em; height: 2.2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Fila de pestañas */
+.l6-pestanas {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.4em;
+  padding: 0.3em 0.4em 0;
+  background: var(--azul-claro);
+}
+.l6-pestana {
+  display: flex;
+  min-width: 0;
+  border-radius: 0.9em 0.9em 0 0;
+  background: var(--azul-suave);
+}
+.l6-pestana--activa { background: #fff; }
+.l6-pestana__nombre {
+  flex: 0 1 auto;
+  min-width: 4.7em;
+  height: 4.7em;
+  padding: 0 0.7em;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0.9em 0.9em 0 0;
+  background: none;
+  color: var(--tinta);
+  font-weight: 700;
+  text-align: left;
+}
+.l6-pestana__texto {
+  display: block;
+  overflow: hidden;
+  font-size: 1.25em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.l6-pestana--activa .l6-pestana__texto { font-weight: 800; }
+.l6-pestana__cerrar, .l6-mas, .l6-atras {
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 4.7em; height: 4.7em;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--tinta);
+}
+.l6-pestana__cerrar { display: none; margin-left: 0.3em; }      /* la × solo sale en la pestaña de delante */
+.l6-pestana--activa .l6-pestana__cerrar { display: flex; }
+.l6-mas, .l6-atras { display: flex; }
+
+/* Fila de la barra */
+.l6-barra-fila {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.3em 0.5em;
+  background: #fff;
+  border-bottom: 0.12em solid #D7DCE9;
+}
+.l6-atras--apagada { color: #8B93AD; }            /* no hay página anterior a la que volver */
+.l6-barra {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  height: 4.7em;
+  padding: 0 1.2em;
+  border: 0.16em solid var(--gris-borde);
+  border-radius: 2.35em;
+  background: var(--gris-suave);
+  color: var(--tinta);
+  text-align: left;
+}
+.l6-barra__lupa { width: 1.9em; height: 1.9em; color: var(--tinta-suave); }
+.l6-barra__texto {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 1.4em;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.l6-barra--vacia .l6-barra__texto { font-weight: 600; color: var(--tinta-suave); }
+/* Con la barra tocada: borde azul y una rayita, como cuando se va a escribir */
+.l6-barra--activa { border-color: var(--azul); background: #fff; }
+.l6-barra__cursor { display: none; flex: none; width: 0.16em; height: 2.2em; margin-left: -0.3em; border-radius: 0.1em; background: var(--azul); }
+.l6-barra--activa .l6-barra__cursor { display: block; }
+
+/* La página */
+.l6-pagina { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background: #fff; }
+.l6-vista {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  padding: 0.5em 0.7em;
+  overflow: hidden;
+}
+.l6-vista p { margin: 0; }
+
+/* Página de inicio (y pestaña nueva) */
+.l6-inicio { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8em; text-align: center; }
+.l6-inicio__dibujo { width: 5em; height: 5em; }
+.l6-inicio .l6-inicio__texto { font-size: 1.6em; font-weight: 800; }
+
+/* Búsquedas ya escritas: una fila de tres en ancho, una debajo de otra en alto */
+.l6-sugerencias .l6-sugerencias__titulo { margin-bottom: 0.45em; font-size: 1.2em; font-weight: 700; line-height: 1.3; color: var(--tinta-suave); }
+.l6-sugerencias__lista { display: flex; flex-wrap: wrap; gap: 0.4em; }
+.l6-sugerencia {
+  flex: 1 1 12.2em;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 4.7em;
+  padding: 0.3em 0.9em;
+  border: 0.14em solid var(--gris-borde);
+  border-radius: 1em;
+  background: #fff;
+  color: var(--tinta);
+  text-align: left;
+}
+.l6-sugerencia .l6-icono { width: 1.8em; height: 1.8em; color: var(--tinta-suave); }
+.l6-sugerencia__texto { min-width: 0; font-size: 1.4em; font-weight: 700; line-height: 1.2; }
+
+/* Lista de páginas encontradas */
+.l6-resultados { display: flex; flex-direction: column; gap: 0.5em; }
+.l6-resultado {
+  flex: none;
+  display: block;
+  width: 100%;
+  min-height: 4.7em;
+  padding: 0.45em 0.9em;
+  border: 0.14em solid var(--gris-borde);
+  border-radius: 1em;
+  background: #fff;
+  color: var(--tinta);
+  text-align: left;
+}
+.l6-resultado__cabecera { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2em 0.7em; }
+.l6-resultado__etiqueta {
+  flex: none;
+  padding: 0.05em 0.55em;
+  border: 0.12em solid var(--tinta);
+  border-radius: 0.5em;
+  background: var(--amarillo-suave);
+  font-size: 1.15em;
+  font-weight: 800;
+}
+.l6-resultado__titulo {
+  min-width: 0;
+  color: var(--azul-oscuro);
+  font-size: 1.5em;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+}
+.l6-resultado__texto { display: block; margin-top: 0.1em; font-size: 1.2em; line-height: 1.25; color: var(--tinta-suave); }
+
+/* Rayas grises: «la página sigue por abajo» (solo adorno) */
+.l6-relleno { display: flex; flex-direction: column; gap: 0.9em; margin-top: 1.2em; padding: 0 0.3em; }
+.l6-relleno span { display: block; height: 0.8em; border-radius: 0.4em; background: var(--gris-suave); }
+.l6-relleno span:nth-child(2) { width: 82%; }
+.l6-relleno span:nth-child(4) { width: 60%; }
+
+/* La página del tiempo */
+.l6-web .l6-web__titulo { margin-bottom: 0.35em; font-size: 1.7em; font-weight: 800; line-height: 1.2; }
+.l6-web__caja {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding: 0.6em 1em;
+  border-radius: 1em;
+  background: var(--amarillo-suave);
+}
+.l6-web__sol { flex: none; width: 4.6em; height: 4.6em; }
+.l6-web__dato { min-width: 0; line-height: 1.2; }
+.l6-web__dato strong { display: block; font-size: 1.9em; }
+.l6-web__dato span { display: block; font-size: 1.5em; font-weight: 600; }
+
+/* Toque que no era: un filo coral en lo que se ha tocado (además del mensaje «Casi»).
+   Lleva .tablet delante para ganar a la regla común que quita la sombra al botón recién tocado. */
+.tablet .l6-chrome .l6-casi { box-shadow: inset 0 0 0 0.24em var(--coral); }
+.tablet .l6-chrome .l6-resultado.l6-casi { border-style: dashed; border-color: var(--coral-texto); box-shadow: none; background: var(--coral-suave); }

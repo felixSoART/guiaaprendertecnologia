@@ -1,0 +1,297 @@
+/* ==========================================================================
+   LECCIÓN 2 «Los gestos» — estilos propios
+   Todas las clases empiezan por «l2-» para no chocar con otras lecciones.
+   ========================================================================== */
+
+
+/* DIBUJOS DE LOS PASOS ---------------------------------------------------
+   Nada se mueve sin parar. Cada dibujo lleva la clase .l2-animado; leccion-2.js
+   le pone .l2-animado--en-marcha cuando entra en pantalla, y entonces el gesto
+   se repite 3 veces y se para. Parado, el dibujo ya enseña el gesto completo. */
+
+/* Paso 1: el dedo se levanta, vuelve a tocar y salen las ondas */
+.l2-animado--en-marcha .l2-toca { animation: l2-toca 2.2s ease-in-out 3; }
+.l2-animado--en-marcha .l2-ondas { animation: l2-ondas 2.2s ease-in-out 3; }
+@keyframes l2-toca {
+  0%, 60%, 100% { transform: translate(0, 0); }
+  22%, 38% { transform: translate(8px, 22px); }
+}
+@keyframes l2-ondas {
+  0%, 68%, 100% { opacity: 1; }
+  12%, 58% { opacity: 0; }
+}
+
+/* Paso 2: el aro se llena mientras el dedo espera; luego sale el menú */
+.l2-anillo { stroke-dasharray: 214; stroke-dashoffset: 0; }
+.l2-animado--en-marcha .l2-anillo { animation: l2-anillo 3s linear 3; }
+.l2-animado--en-marcha .l2-menu { animation: l2-menu 3s ease 3; }
+@keyframes l2-anillo {
+  0% { stroke-dashoffset: 214; }
+  50%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes l2-menu {
+  0%, 52% { opacity: 0; }
+  62%, 100% { opacity: 1; }
+}
+
+/* Paso 3: el dedo sube y baja, y la página va con él */
+.l2-animado--en-marcha .l2-sube { animation: l2-sube 3.2s ease-in-out 3; }
+@keyframes l2-sube {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-28px); }
+  72% { transform: translateY(28px); }
+}
+
+/* Paso 4: el dibujo viaja desde su hueco hasta el sitio nuevo */
+.l2-animado--en-marcha .l2-viaje { animation: l2-viaje 3s ease-in-out 3; }
+@keyframes l2-viaje {
+  0%, 15% { transform: translateX(-158px); }
+  65%, 100% { transform: translateX(0); }
+}
+
+/* Paso 5: los dos dedos se separan y la foto crece */
+.l2-animado--en-marcha .l2-dedo-a { animation: l2-dedo-a 3s ease-in-out 3; }
+.l2-animado--en-marcha .l2-dedo-b { animation: l2-dedo-b 3s ease-in-out 3; }
+.l2-animado--en-marcha .l2-crece { animation: l2-crece 3s ease-in-out 3; }
+@keyframes l2-dedo-a {
+  0%, 15% { transform: translate(-20px, 20px); }
+  65%, 100% { transform: translate(0, 0); }
+}
+@keyframes l2-dedo-b {
+  0%, 15% { transform: translate(20px, -20px); }
+  65%, 100% { transform: translate(0, 0); }
+}
+@keyframes l2-crece {
+  0%, 15% { transform: scale(0.62); }
+  65%, 100% { transform: scale(1); }
+}
+
+
+/* PRÁCTICA «Gimnasio de dedos» ------------------------------------------- */
+
+/* La zona de juego. Solo se ve un ejercicio cada vez (los demás llevan «hidden»).
+   Alrededor de cada pieza queda sitio libre para seguir bajando por la página. */
+.l2-gimnasio {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 372px;
+  padding: 16px 12px;
+  overflow: hidden;                       /* la foto que se desliza sale por un lado sin crear scroll */
+  background: var(--blanco);
+  border: 2px solid var(--azul-claro);
+  border-radius: var(--radio);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.l2-ejercicio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+.l2-gimnasio svg { pointer-events: none; }
+
+/* Lo común a las piezas que se tocan */
+.l2-pieza {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tinta);
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Marca verde de «hecho» (la pone leccion-2.js) */
+.l2-marca {
+  position: absolute;
+  top: -8px; right: -8px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px; height: 48px;
+  border: 3px solid var(--blanco);
+  border-radius: 50%;
+  background: var(--verde-oscuro);
+  color: var(--blanco);
+  pointer-events: none;
+  animation: l2-salir 0.3s ease both;
+}
+.l2-marca .icono { width: 26px; height: 26px; stroke-width: 3.6; }
+@keyframes l2-salir {
+  from { transform: scale(0.4); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* 1. Tocar: la estrella.
+      touch-action: none para que un dedo que tiembla siga contando como un toque. */
+.l2-estrella {
+  position: relative;
+  width: 140px; height: 140px;
+  border-radius: 50%;
+  transition: transform 0.12s ease;
+  touch-action: none;
+}
+.l2-estrella svg { display: block; width: 100%; height: 100%; }
+.l2-estrella:active { transform: scale(0.92); }
+.l2-estrella--hecha { animation: l2-salto 0.45s ease; }
+.l2-estrella .l2-marca { top: 6px; right: 6px; }
+@keyframes l2-salto {
+  0%, 100% { transform: scale(1); }
+  45% { transform: scale(1.18); }
+}
+
+/* 2. Mantener pulsado: un botón redondo que se llena de abajo arriba.
+      touch-action: none para que un dedo que tiembla no mueva la página y corte el gesto. */
+.l2-pulsador-caja { position: relative; display: flex; max-width: 100%; }
+.l2-pulsador {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 10.5rem; height: 10.5rem;
+  max-width: 100%;
+  padding: 0 0.8rem;
+  overflow: hidden;
+  border: 5px solid var(--leccion);
+  border-radius: 50%;
+  background: var(--blanco);
+  font-size: var(--letra);
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  touch-action: none;
+}
+.l2-pulsador__relleno {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: var(--amarillo);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+}
+.l2-pulsador__relleno--vaciar { transition: transform 0.3s ease; }
+.l2-pulsador__texto { position: relative; }
+.l2-pulsador--pulsando { box-shadow: 0 0 0 6px var(--amarillo-claro); }
+.l2-pulsador--lleno { border-color: var(--verde-oscuro); }
+.l2-pulsador-caja .l2-marca { top: 0; right: 0; }
+
+/* 3. Deslizar: dos fotos, una encima de otra. Se desliza la de arriba. */
+.l2-fila { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; }
+.l2-flecha {
+  flex: none;
+  width: 24px; height: 40px;
+  fill: none;
+  stroke: var(--leccion);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.l2-album { position: relative; flex: 0 1 232px; min-width: 0; }
+.l2-album::before { content: ""; display: block; padding-top: 75%; }   /* proporción 4:3 */
+.l2-foto {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  overflow: hidden;
+  border: 6px solid var(--blanco);
+  border-radius: 16px;
+  background: var(--azul-suave);
+  box-shadow: 0 0 0 2px var(--gris-borde), var(--sombra-fuerte);
+}
+.l2-foto svg { display: block; width: 100%; height: 100%; }
+.l2-foto--arriba { touch-action: none; cursor: grab; }
+.l2-foto--cogida { cursor: grabbing; }
+.l2-foto--vuelve { transition: transform 0.25s ease; }
+.l2-foto--sale { transition: transform 0.35s ease, opacity 0.35s ease; opacity: 0; pointer-events: none; }
+.l2-cuenta { margin: 0; font-weight: 800; }
+
+/* 4. Arrastrar: la pelota y la cesta */
+.l2-campo { position: relative; width: 100%; max-width: 440px; height: 230px; }
+.l2-camino {
+  position: absolute;
+  left: 44%; top: 50%;
+  width: 56px; height: 26px;
+  margin: -13px 0 0 -28px;
+  fill: none;
+  stroke: var(--gris-borde);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.l2-cesta {
+  position: absolute;
+  right: 3%; top: 50%;
+  width: 124px; height: 108px;
+  margin-top: -54px;
+  border-radius: 20px;
+}
+.l2-cesta svg { display: block; width: 100%; height: 100%; }
+.l2-cesta--cerca { box-shadow: 0 0 0 5px var(--amarillo); background: var(--amarillo-suave); }
+.l2-cesta--llena { box-shadow: 0 0 0 5px var(--verde); background: var(--verde-suave); }
+.l2-pelota {
+  position: absolute;
+  left: 3%; top: 50%;
+  z-index: 2;
+  width: 80px; height: 80px;
+  margin-top: -40px;
+  border-radius: 50%;
+  touch-action: none;
+  cursor: grab;
+}
+.l2-pelota svg { display: block; width: 100%; height: 100%; transition: transform 0.12s ease; }
+.l2-pelota--cogida { cursor: grabbing; }
+.l2-pelota--cogida svg { transform: scale(1.12); }
+.l2-pelota--suave { transition: transform 0.3s ease; }
+.l2-pelota--dentro svg { transform: scale(0.82); }
+
+/* 5. Pellizcar: la foto crece dentro de su marco */
+.l2-lupa {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  overflow: hidden;
+  border: 4px solid var(--tinta);
+  border-radius: 16px;
+  background: var(--azul-suave);
+  touch-action: none;
+}
+.l2-lupa::before { content: ""; display: block; padding-top: 66%; }
+.l2-lupa__foto { position: absolute; top: 0; left: 0; width: 100%; height: 100%; transform-origin: 50% 50%; }
+.l2-lupa__foto--suave { transition: transform 0.3s ease; }
+.l2-lupa__foto svg { display: block; width: 100%; height: 100%; }
+.l2-lupa .l2-marca { top: 8px; right: 8px; }
+.l2-nota { margin: 0; max-width: none; line-height: 1.35; text-align: center; }
+.l2-zoom {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 360px;
+}
+.l2-zoom__boton { flex-direction: column; gap: 0; min-height: 72px; padding: 6px 8px; }
+.l2-zoom__signo { font-size: 1.9rem; line-height: 1; }
+.l2-zoom__nombre { font-size: var(--letra-pequena); }
+@media (min-width: 600px) {
+  .l2-zoom { max-width: 440px; }
+  .l2-zoom__boton { flex-direction: row; gap: 0.45em; min-height: var(--alto-boton); padding: 8px 16px; }
+  .l2-zoom__nombre { font-size: var(--letra); }
+}
+
+/* Ayuda para el teclado: va DEBAJO de la zona de juego, para no mover lo que se toca */
+.l2-teclas {
+  max-width: none;
+  margin: 0;
+  padding: 10px 14px;
+  border: 2px solid var(--gris-borde);
+  border-radius: 12px;
+  background: var(--gris-suave);
+  line-height: 1.4;
+}

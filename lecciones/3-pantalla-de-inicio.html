@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lección 3: La pantalla de inicio · Tablet fácil</title>
+  <meta name="description" content="Qué es una app y cómo abrirla, para qué sirven los tres botones de abajo y cómo ver tus avisos.">
+  <meta name="theme-color" content="#1E4FD8">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/icono-180.png">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="stylesheet" href="../css/practicas/leccion-3.css">
+  <script src="../js/comun.js" defer></script>
+  <script src="../js/practicas/leccion-3.js" defer></script>
+</head>
+<body data-leccion="3">
+
+  <noscript>
+    <div class="sin-js">
+      <p><strong>Tablet fácil.</strong> Puedes leer la lección. La práctica y el botón «Escuchar» no funcionan en este navegador. <a href="../index.html">Volver al inicio</a></p>
+    </div>
+  </noscript>
+
+  <main id="contenido" class="contenedor">
+
+    <!-- PIEZAS DE DIBUJO que se repiten en la página (no se ven aquí: se usan con <use>).
+         Los seis iconos son inventados: no son el logotipo de ninguna marca. -->
+    <svg class="l3-simbolos" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="l3-i-camara" viewBox="0 0 48 48">
+          <rect width="48" height="48" rx="12" fill="#1F7A45"/>
+          <path d="M18 16.5l2.5-4.5h7l2.5 4.5z" fill="#fff"/>
+          <rect x="9" y="15.5" width="30" height="21.5" rx="4.5" fill="#fff"/>
+          <circle cx="24" cy="26.3" r="6.6" fill="#1F7A45"/>
+          <circle cx="24" cy="26.3" r="3" fill="#fff"/>
+        </symbol>
+        <symbol id="l3-i-fotos" viewBox="0 0 48 48">
+          <rect width="48" height="48" rx="12" fill="#FFB703"/>
+          <circle cx="32.5" cy="16" r="4.6" fill="#1B2340"/>
+          <path d="M7.5 37l11-15.5 6.5 9 4.6-6L40.5 37z" fill="#1B2340"/>
+        </symbol>
+        <symbol id="l3-i-mensajes" viewBox="0 0 48 48">
+          <rect width="48" height="48" rx="12" fill="#BF3327"/>
+          <path d="M14 11h20a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H23l-8 7v-7h-1a6 6 0 0 1-6-6V17a6 6 0 0 1 6-6z" fill="#fff"/>
+          <circle cx="17" cy="22" r="2.4" fill="#BF3327"/><circle cx="24" cy="22" r="2.4" fill="#BF3327"/><circle cx="31" cy="22" r="2.4" fill="#BF3327"/>
+        </symbol>
+        <symbol id="l3-i-internet" viewBox="0 0 48 48">
+          <rect width="48" height="48" rx="12" fill="#1E4FD8"/>
+          <g fill="none" stroke="#fff" stroke-width="3">
+            <circle cx="24" cy="24" r="14"/>
+            <ellipse cx="24" cy="24" rx="6" ry="14"/>
+            <path d="M10 24h28M12.6 16.5h22.8M12.6 31.5h22.8"/>
+          </g>
+        </symbol>
+        <symbol id="l3-i-ajustes" viewBox="0 0 48 48">
+          <rect width="48" height="48" rx="12" fill="#465070"/>
+          <circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="6"/>
+          <path d="M34 24h5.5M14 24H8.5M24 34v5.5M24 14V8.5M31.1 31.1l3.9 3.9M16.9 31.1 13 35M16.9 16.9 13 13M31.1 16.9 35 13" fill="none" stroke="#fff" stroke-width="6.5"/>
+        </symbol>
+        <symbol id="l3-i-reloj" viewBox="0 0 48 48">
+          <rect width="48" height="48" rx="12" fill="#7B3FC4"/>
+          <circle cx="24" cy="24" r="14.5" fill="#fff"/>
+          <path d="M24 15v9.5l6 3.5" fill="none" stroke="#7B3FC4" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <!-- Una foto de paisaje (el cielo toma el color de «color») -->
+        <symbol id="l3-foto" viewBox="0 0 60 44">
+          <rect width="60" height="44" fill="currentColor"/>
+          <circle cx="15" cy="13" r="6" fill="#FFB703"/>
+          <path d="M0 44l21-23 12 13 9-9 18 19z" fill="#2E9E5B"/>
+        </symbol>
+        <!-- Marco de una tablet tumbada (360 × 250) y su barra con los tres botones -->
+        <g id="l3-marco">
+          <rect x="10" y="10" width="340" height="230" rx="22" fill="#1B2340"/>
+          <rect x="12.5" y="12.5" width="335" height="225" rx="20" fill="none" stroke="#3B4775" stroke-width="2"/>
+          <circle cx="180" cy="19.5" r="2.6" fill="#6C7BB3"/>
+        </g>
+        <g id="l3-botones">
+          <path d="M26 192h308v20a10 10 0 0 1-10 10H36a10 10 0 0 1-10-10z" fill="#EEF1F7"/>
+          <path d="M26 192h308" fill="none" stroke="#D7DCE9" stroke-width="2"/>
+          <g fill="none" stroke="#1B2340" stroke-width="3" stroke-linejoin="round">
+            <path d="M102 198.5 88.5 207l13.5 8.5z"/>
+            <circle cx="180" cy="207" r="8.5"/>
+            <rect x="256" y="199" width="16" height="16" rx="3"/>
+          </g>
+        </g>
+      </defs>
+    </svg>
+
+    <!-- PORTADA DE LA LECCIÓN -->
+    <header class="leccion-portada">
+      <div class="leccion-portada__texto">
+        <p class="leccion-portada__numero">Lección 3 de 8</p>
+        <h1 class="leccion-portada__titulo">La pantalla de inicio</h1>
+        <p class="leccion-portada__entrada">Vamos a dar un paseo por tu tablet. Sin prisa.</p>
+        <div class="aprenderas">
+          <h2 class="aprenderas__titulo">En esta lección aprenderás</h2>
+          <ul>
+            <li>Qué es una app (se dice «ap») y cómo abrirla.</li>
+            <li>Para qué sirven los tres botones de abajo.</li>
+            <li>A ver tus avisos.</li>
+          </ul>
+        </div>
+      </div>
+      <img class="ilustracion leccion-portada__imagen" src="../assets/img/leccion-3.jpg" width="1200" height="800"
+           alt="Unas manos sujetan una tablet. En la pantalla hay muchos dibujos de colores y, abajo, tres botones.">
+    </header>
+
+    <!-- PASOS -->
+    <ol class="pasos" role="list">
+
+      <!-- Paso 1 -->
+      <li class="paso">
+        <h2 class="paso__titulo">La pantalla de inicio</h2>
+        <div class="paso__texto">
+          <p>La pantalla de inicio es la «casa» de la tablet: la ves al desbloquearla.</p>
+          <p>Cada dibujito es un <strong>icono</strong>, y cada icono abre una <strong>app</strong>.</p>
+          <p>Una app es una herramienta para una cosa: la app Cámara sirve para hacer fotos.</p>
+        </div>
+        <figure class="paso__dibujo">
+          <svg viewBox="0 0 360 296" role="img" aria-label="La pantalla de inicio de una tablet. Hay seis iconos con su nombre debajo: Cámara, Fotos, Mensajes, Internet, Ajustes y Reloj. Una etiqueta señala el primero y dice: icono.">
+            <g transform="translate(0 46)">
+              <use href="#l3-marco" xlink:href="#l3-marco"/>
+              <rect x="26" y="28" width="308" height="194" rx="10" fill="#E8EEFF"/>
+              <use href="#l3-botones" xlink:href="#l3-botones"/>
+              <use href="#l3-i-camara" xlink:href="#l3-i-camara" x="60" y="38" width="40" height="40"/>
+              <use href="#l3-i-fotos" xlink:href="#l3-i-fotos" x="160" y="38" width="40" height="40"/>
+              <use href="#l3-i-mensajes" xlink:href="#l3-i-mensajes" x="260" y="38" width="40" height="40"/>
+              <use href="#l3-i-internet" xlink:href="#l3-i-internet" x="60" y="117" width="40" height="40"/>
+              <use href="#l3-i-ajustes" xlink:href="#l3-i-ajustes" x="160" y="117" width="40" height="40"/>
+              <use href="#l3-i-reloj" xlink:href="#l3-i-reloj" x="260" y="117" width="40" height="40"/>
+              <g font-size="20" font-weight="800" fill="#1B2340" text-anchor="middle">
+                <text x="80" y="100">Cámara</text>
+                <text x="180" y="100">Fotos</text>
+                <text x="280" y="100">Mensajes</text>
+                <text x="80" y="179">Internet</text>
+                <text x="180" y="179">Ajustes</text>
+                <text x="280" y="179">Reloj</text>
+              </g>
+              <!-- el primer icono, rodeado -->
+              <rect x="54" y="32" width="52" height="52" rx="15" fill="none" stroke="#FFB703" stroke-width="4"/>
+            </g>
+            <!-- etiqueta -->
+            <path class="marca-linea" d="M80 40v37"/>
+            <rect x="29" y="4" width="102" height="36" rx="18" fill="#FFB703"/>
+            <text x="80" y="29" font-size="20" font-weight="800" fill="#1B2340" text-anchor="middle">Icono</text>
+          </svg>
+          <figcaption>Cada dibujito es un icono.</figcaption>
+        </figure>
+      </li>
+
+      <!-- Paso 2 -->
+      <li class="paso">
+        <h2 class="paso__titulo">Abrir una app</h2>
+        <div class="paso__texto">
+          <p>Toca su icono una vez, con un toque corto.</p>
+          <p>La app se abre y ocupa toda la pantalla.</p>
+          <p class="aviso aviso--truco"><strong>Truco.</strong> ¿No ves la app que buscas? Desliza el dedo hacia un lado: hay más pantallas con más apps.</p>
+        </div>
+        <figure class="paso__dibujo">
+          <svg viewBox="0 0 360 250" role="img" aria-label="Un trozo de la pantalla de inicio, visto de cerca. Un dedo toca el icono de la Cámara. Al lado está el icono de Fotos.">
+            <defs><clipPath id="l3-recorte"><rect x="8" y="8" width="344" height="234" rx="18"/></clipPath></defs>
+            <rect x="8" y="8" width="344" height="234" rx="18" fill="#E8EEFF"/>
+            <g clip-path="url(#l3-recorte)">
+              <use href="#l3-i-mensajes" xlink:href="#l3-i-mensajes" x="332" y="42" width="84" height="84"/>
+            </g>
+            <!-- el icono que se toca, rodeado -->
+            <rect x="99" y="33" width="102" height="102" rx="27" fill="#fff" stroke="#FFB703" stroke-width="5"/>
+            <use href="#l3-i-camara" xlink:href="#l3-i-camara" x="108" y="42" width="84" height="84"/>
+            <use href="#l3-i-fotos" xlink:href="#l3-i-fotos" x="220" y="42" width="84" height="84"/>
+            <g font-size="22" font-weight="800" fill="#1B2340" text-anchor="middle">
+              <text x="150" y="164">Cámara</text>
+              <text x="262" y="164">Fotos</text>
+            </g>
+            <!-- puntitos: hay más pantallas a los lados -->
+            <circle cx="160" cy="214" r="5.5" fill="#1B2340"/><circle cx="180" cy="214" r="5.5" fill="#8FA0D8"/><circle cx="200" cy="214" r="5.5" fill="#8FA0D8"/>
+            <rect x="8" y="8" width="344" height="234" rx="18" fill="none" stroke="#1B2340" stroke-width="4"/>
+            <!-- el dedo -->
+            <path d="M-4 65h116a19 19 0 0 1 0 38H-4z" fill="#fff" stroke="#1B2340" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M115 73a11 11 0 0 1 0 22" fill="none" stroke="#1B2340" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <figcaption>Un toque corto sobre el icono.</figcaption>
+        </figure>
+      </li>
+
+      <!-- Paso 3 (en pantallas estrechas, el dibujo va antes que el texto) -->
+      <li class="paso paso--dibujo-antes">
+        <h2 class="paso__titulo">Los tres botones</h2>
+        <div class="paso__texto">
+          <p>Abajo del todo hay tres botones. Sirven en todas las apps.</p>
+          <ol class="leyenda">
+            <li><strong>Atrás</strong> (triángulo). Vuelve un paso.</li>
+            <li><strong>Inicio</strong> (círculo). Te lleva a la pantalla de inicio.</li>
+            <li><strong>Recientes</strong> (cuadrado). Enseña las apps que tienes abiertas.</li>
+          </ol>
+          <p class="aviso aviso--ojo"><strong>Ojo.</strong> ¿No ves estos botones? Tu tablet se maneja con gestos, como los iPad. Para ir al inicio, desliza el dedo desde el borde de abajo hacia arriba. Para volver atrás, deslízalo desde el borde izquierdo hacia el centro.</p>
+        </div>
+        <figure class="paso__dibujo">
+          <svg viewBox="0 0 360 304" role="img" aria-label="Una tablet con una app abierta. Abajo hay tres botones numerados: el 1 es un triángulo, el 2 es un círculo y el 3 es un cuadrado.">
+            <use href="#l3-marco" xlink:href="#l3-marco"/>
+            <rect x="26" y="28" width="308" height="194" rx="10" fill="#fff"/>
+            <!-- una app abierta: se ve una foto -->
+            <rect x="56" y="42" width="248" height="114" rx="10" fill="#BFD4FF"/>
+            <circle cx="104" cy="76" r="14" fill="#FFB703"/>
+            <path d="M66 156l56-58 38 34 32-28 62 52z" fill="#2E9E5B"/>
+            <!-- la barra de los tres botones, en grande -->
+            <path d="M26 170h308v42a10 10 0 0 1-10 10H36a10 10 0 0 1-10-10z" fill="#EEF1F7"/>
+            <path d="M26 170h308" fill="none" stroke="#B9C2D8" stroke-width="2"/>
+            <g fill="none" stroke="#1B2340" stroke-width="4" stroke-linejoin="round">
+              <path d="M105 183 85 196l20 13z"/>
+              <circle cx="180" cy="196" r="12.5"/>
+              <rect x="252" y="184" width="24" height="24" rx="4"/>
+            </g>
+            <!-- líneas y marcas numeradas -->
+            <path class="marca-linea" d="M96 226v32"/>
+            <path class="marca-linea" d="M180 226v32"/>
+            <path class="marca-linea" d="M264 226v32"/>
+            <g class="marca"><circle cx="96" cy="280" r="19"/><text x="96" y="280">1</text></g>
+            <g class="marca"><circle cx="180" cy="280" r="19"/><text x="180" y="280">2</text></g>
+            <g class="marca"><circle cx="264" cy="280" r="19"/><text x="264" y="280">3</text></g>
+          </svg>
+          <figcaption>En las Samsung cambian el dibujo y el orden. Inicio siempre está en el centro.</figcaption>
+        </figure>
+      </li>
+
+      <!-- Paso 4 -->
+      <li class="paso">
+        <h2 class="paso__titulo">Cerrar una app</h2>
+        <div class="paso__texto">
+          <p>Toca <span class="tecla">Recientes</span>: verás tus apps abiertas, en pequeño.</p>
+          <p>Pon el dedo sobre una y deslízala hacia arriba.</p>
+          <p>La app se cierra.</p>
+          <p class="aviso aviso--truco"><strong>Truco.</strong> No hace falta cerrar las apps cada vez. La tablet se organiza sola.</p>
+        </div>
+        <figure class="paso__dibujo">
+          <svg viewBox="0 0 360 250" role="img" aria-label="Las apps abiertas, en pequeño. Un dedo sube la de Fotos y una flecha señala hacia arriba. Abajo, el botón cuadrado está rodeado.">
+            <use href="#l3-marco" xlink:href="#l3-marco"/>
+            <rect x="26" y="28" width="308" height="194" rx="10" fill="#465070"/>
+            <use href="#l3-botones" xlink:href="#l3-botones"/>
+            <!-- el botón Recientes, rodeado -->
+            <rect x="243" y="194" width="42" height="26" rx="9" fill="none" stroke="#FFB703" stroke-width="4"/>
+            <!-- otra app abierta, que asoma por la izquierda -->
+            <path d="M26 72h36a8 8 0 0 1 8 8v84a8 8 0 0 1-8 8H26z" fill="#fff" opacity="0.8"/>
+            <use href="#l3-i-camara" xlink:href="#l3-i-camara" x="32" y="80" width="30" height="30" opacity="0.8"/>
+            <!-- el sitio donde estaba la app -->
+            <rect x="88" y="72" width="116" height="100" rx="10" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 6"/>
+            <!-- la app, subiendo -->
+            <rect x="88" y="36" width="116" height="100" rx="10" fill="#fff"/>
+            <use href="#l3-i-fotos" xlink:href="#l3-i-fotos" x="96" y="43" width="30" height="30"/>
+            <text x="134" y="66" font-size="20" font-weight="800" fill="#1B2340">Fotos</text>
+            <svg x="96" y="80" width="100" height="48" viewBox="0 0 60 28.8" preserveAspectRatio="xMidYMid slice" color="#BFD4FF"><use href="#l3-foto" xlink:href="#l3-foto" y="-10" width="60" height="44"/></svg>
+            <!-- flecha hacia arriba -->
+            <path d="M250 156V62" fill="none" stroke="#FFB703" stroke-width="8" stroke-linecap="round"/>
+            <path d="M231 82l19-21 19 21" fill="none" stroke="#FFB703" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- el dedo -->
+            <path d="M129 254V125a17 17 0 0 1 34 0v129" fill="#fff" stroke="#1B2340" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M136 124a10 10 0 0 1 20 0" fill="none" stroke="#1B2340" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <figcaption>Súbela con el dedo y se cierra.</figcaption>
+        </figure>
+      </li>
+
+      <!-- Paso 5 -->
+      <li class="paso">
+        <h2 class="paso__titulo">Los avisos</h2>
+        <div class="paso__texto">
+          <p>Arriba hay una barra con la hora, la pila y la señal de internet.</p>
+          <p>Un aviso, o «notificación», te cuenta algo nuevo, como un mensaje.</p>
+          <p>Para ver tus avisos, desliza el dedo desde el borde de arriba hacia abajo.</p>
+          <p class="aviso aviso--truco"><strong>Truco.</strong> Para esconder los avisos, desliza el dedo hacia arriba.</p>
+        </div>
+        <figure class="paso__dibujo">
+          <svg viewBox="0 0 360 250" role="img" aria-label="Una tablet. Arriba hay una barra con la hora, la señal de internet y la pila. Un dedo ha bajado desde el borde de arriba y se ve un aviso que dice: mensaje nuevo.">
+            <use href="#l3-marco" xlink:href="#l3-marco"/>
+            <rect x="26" y="28" width="308" height="194" rx="10" fill="#C9D6F7"/>
+            <use href="#l3-botones" xlink:href="#l3-botones"/>
+            <!-- la pantalla de inicio, al fondo -->
+            <g opacity="0.45">
+              <use href="#l3-i-camara" xlink:href="#l3-i-camara" x="52" y="152" width="32" height="32"/>
+              <use href="#l3-i-fotos" xlink:href="#l3-i-fotos" x="112" y="152" width="32" height="32"/>
+              <use href="#l3-i-internet" xlink:href="#l3-i-internet" x="172" y="152" width="32" height="32"/>
+              <use href="#l3-i-reloj" xlink:href="#l3-i-reloj" x="232" y="152" width="32" height="32"/>
+            </g>
+            <!-- el panel de avisos, ya bajado -->
+            <path d="M36 28h288a10 10 0 0 1 10 10v92a14 14 0 0 1-14 14H40a14 14 0 0 1-14-14V38a10 10 0 0 1 10-10z" fill="#fff"/>
+            <rect x="160" y="133" width="40" height="5" rx="2.5" fill="#B9C2D8"/>
+            <!-- la barra de arriba: hora, señal y pila -->
+            <text x="40" y="50" font-size="20" font-weight="800" fill="#1B2340">10:30</text>
+            <g transform="translate(250 31)" fill="none" stroke="#1B2340" stroke-width="2.6" stroke-linecap="round">
+              <path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M6 12.8a9 9 0 0 1 12 0"/><path d="M9.3 16.3a4.2 4.2 0 0 1 5.4 0"/><circle cx="12" cy="19.6" r="1.1" fill="#1B2340"/>
+            </g>
+            <g transform="translate(284 34)">
+              <rect x="1" y="1.5" width="30" height="16" rx="4" fill="none" stroke="#1B2340" stroke-width="2.4"/>
+              <rect x="33" y="6" width="3" height="7" rx="1.2" fill="#1B2340"/>
+              <rect x="4.5" y="5" width="18" height="9" rx="1.6" fill="#1B2340"/>
+            </g>
+            <!-- un aviso -->
+            <rect x="38" y="64" width="218" height="56" rx="14" fill="#E8EEFF" stroke="#C9D6F7" stroke-width="2"/>
+            <use href="#l3-i-mensajes" xlink:href="#l3-i-mensajes" x="46" y="72" width="40" height="40"/>
+            <text x="96" y="99" font-size="20" font-weight="800" fill="#1B2340">Mensaje nuevo</text>
+            <!-- flecha hacia abajo (con filo oscuro: va sobre blanco) -->
+            <path d="M298 66v54M282 106l16 18 16-18" fill="none" stroke="#1B2340" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M298 66v54M282 106l16 18 16-18" fill="none" stroke="#FFB703" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- el dedo -->
+            <path d="M364 141h-58a19 19 0 0 0 0 38h58z" fill="#fff" stroke="#1B2340" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M303 149a11 11 0 0 0 0 22" fill="none" stroke="#1B2340" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <figcaption>Baja el dedo desde el borde de arriba.</figcaption>
+        </figure>
+      </li>
+
+    </ol>
+
+    <!-- RECUERDA (antes de la práctica) -->
+    <section class="recuerda" aria-labelledby="recuerda-titulo">
+      <h2 class="recuerda__titulo" id="recuerda-titulo">Recuerda</h2>
+      <ol class="recuerda__lista" role="list">
+        <li>Cada icono abre una app: tócalo una vez.</li>
+        <li>¿Te has perdido? El botón del centro (el círculo) te lleva al inicio.</li>
+        <li>Para ver tus avisos, desliza desde el borde de arriba hacia abajo.</li>
+      </ol>
+    </section>
+
+    <!-- PRÁCTICA -->
+    <section class="practica" id="practica" aria-labelledby="practica-titulo">
+      <p class="practica__etiqueta">Práctica</p>
+      <h2 class="practica__titulo" id="practica-titulo">Un paseo por tu tablet</h2>
+      <p class="practica__entrada">Lee la misión y hazla en esta tablet de prueba. Toca sin miedo: aquí no se rompe nada.</p>
+
+      <!-- TF.crearMisiones pone la misión actual arriba de esta zona y la lista debajo -->
+      <div class="practica__zona" id="l3-zona">
+        <div class="tablet" id="l3-tablet">
+          <div class="tablet__pantalla l3-fondo">
+            <div class="tablet__estado"></div>
+            <div class="tablet__contenido l3-pantalla" id="l3-pantalla" tabindex="-1" role="group" aria-label="Pantalla de la tablet de prueba">
+
+              <!-- La pantalla de inicio -->
+              <div class="l3-inicio" id="l3-inicio">
+                <div class="l3-rejilla">
+                  <button type="button" class="l3-icono" data-app="camara">
+                    <svg class="l3-icono__dibujo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#l3-i-camara" xlink:href="#l3-i-camara"/></svg>
+                    <span class="l3-icono__nombre">Cámara</span>
+                  </button>
+                  <button type="button" class="l3-icono" data-app="fotos">
+                    <svg class="l3-icono__dibujo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#l3-i-fotos" xlink:href="#l3-i-fotos"/></svg>
+                    <span class="l3-icono__nombre">Fotos</span>
+                  </button>
+                  <button type="button" class="l3-icono" data-app="mensajes">
+                    <svg class="l3-icono__dibujo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#l3-i-mensajes" xlink:href="#l3-i-mensajes"/></svg>
+                    <span class="l3-icono__nombre">Mensajes</span>
+                  </button>
+                  <button type="button" class="l3-icono" data-app="internet">
+                    <svg class="l3-icono__dibujo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#l3-i-internet" xlink:href="#l3-i-internet"/></svg>
+                    <span class="l3-icono__nombre">Internet</span>
+                  </button>
+                  <button type="button" class="l3-icono" data-app="ajustes">
+                    <svg class="l3-icono__dibujo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#l3-i-ajustes" xlink:href="#l3-i-ajustes"/></svg>
+                    <span class="l3-icono__nombre">Ajustes</span>
+                  </button>
+                  <button type="button" class="l3-icono" data-app="reloj">
+                    <svg class="l3-icono__dibujo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#l3-i-reloj" xlink:href="#l3-i-reloj"/></svg>
+                    <span class="l3-icono__nombre">Reloj</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Las seis apps, abiertas. Cada una es una capa que tapa el inicio.
+                   Arriba llevan su nombre en grande; lo de debajo es solo un dibujo. -->
+              <div class="l3-app l3-app--camara" data-vista="camara" hidden>
+                <p class="l3-app__barra"><svg class="l3-app__icono" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#l3-i-camara" xlink:href="#l3-i-camara"/></svg><span class="l3-app__nombre">Cámara</span></p>
+                <div class="l3-app__cuerpo l3-camara" aria-hidden="true">
+                  <svg class="l3-camara__visor" viewBox="0 0 200 120" focusable="false">
+                    <rect width="200" height="120" rx="8" fill="#BFD4FF"/>
+                    <circle cx="150" cy="34" r="15" fill="#FFB703"/>
+                    <path d="M8 120l52-62 34 34 28-24 70 52z" fill="#2E9E5B"/>
+                    <path d="M12 30V12h18M170 12h18v18M188 90v18h-18M30 108H12V90" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span class="l3-camara__disparador"></span>
+                </div>
+              </div>
+
+              <div class="l3-app l3-app--fotos" data-vista="fotos" hidden>
+                <p class="l3-app__barra"><svg class="l3-app__icono" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#l3-i-fotos" xlink:href="#l3-i-fotos"/></svg><span class="l3-app__nombre">Fotos</span></p>
+                <div class="l3-app__cuerpo" aria-hidden="true">
+                  <div class="l3-fotos">
+                    <svg class="l3-fotos__foto l3-fotos__foto--1" viewBox="0 0 60 44" focusable="false"><use href="#l3-foto" xlink:href="#l3-foto"/></svg>
+                    <svg class="l3-fotos__foto l3-fotos__foto--2" viewBox="0 0 60 44" focusable="false"><use href="#l3-foto" xlink:href="#l3-foto"/></svg>
+                    <svg class="l3-fotos__foto l3-fotos__foto--3" viewBox="0 0 60 44" focusable="false"><use href="#l3-foto" xlink:href="#l3-foto"/></svg>
+                    <svg class="l3-fotos__foto l3-fotos__foto--4" viewBox="0 0 60 44" focusable="false"><use href="#l3-foto" xlink:href="#l3-foto"/></svg>
+                    <svg class="l3-fotos__foto l3-fotos__foto--5" viewBox="0 0 60 44" focusable="false"><use href="#l3-foto" xlink:href="#l3-foto"/></svg>
+                    <svg class="l3-fotos__foto l3-fotos__foto--6" viewBox="0 0 60 44" focusable="false"><use href="#l3-foto" xlink:href="#l3-foto"/></svg>
+                  </div>
+                </div>
+              </div>
+
+              <div class="l3-app l3-app--mensajes" data-vista="mensajes" hidden>
+                <p class="l3-app__barra"><svg class="l3-app__icono" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#l3-i-mensajes" xlink:href="#l3-i-mensajes"/></svg><span class="l3-app__nombre">Mensajes</span></p>
+                <div class="l3-app__cuerpo l3-charla" aria-hidden="true">
+                  <p class="l3-charla__globo">¡Hola! ¿Qué tal?</p>
+                  <p class="l3-charla__globo l3-charla__globo--mio">Muy bien, ¿y tú?</p>
+                </div>
+              </div>
+
+              <div class="l3-app l3-app--internet" data-vista="internet" hidden>
+                <p class="l3-app__barra"><svg class="l3-app__icono" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#l3-i-internet" xlink:href="#l3-i-internet"/></svg><span class="l3-app__nombre">Internet</span></p>
+                <div class="l3-app__cuerpo l3-red" aria-hidden="true">
+                  <p class="l3-red__buscador">
+                    <svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></svg>
+                    <span>Buscar</span>
+                  </p>
+                  <svg class="l3-red__mundo" viewBox="0 0 48 48" focusable="false">
+                    <g fill="none" stroke="#1E4FD8" stroke-width="3">
+                      <circle cx="24" cy="24" r="20"/><ellipse cx="24" cy="24" rx="8.5" ry="20"/><path d="M4 24h40M7.5 13.5h33M7.5 34.5h33"/>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="l3-app l3-app--ajustes" data-vista="ajustes" hidden>
+                <p class="l3-app__barra"><svg class="l3-app__icono" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#l3-i-ajustes" xlink:href="#l3-i-ajustes"/></svg><span class="l3-app__nombre">Ajustes</span></p>
+                <div class="l3-app__cuerpo l3-lista" aria-hidden="true">
+                  <p class="l3-lista__fila"><span class="l3-lista__texto">Sonido</span><span class="l3-lista__palanca l3-lista__palanca--si"></span></p>
+                  <p class="l3-lista__fila"><span class="l3-lista__texto">Brillo</span><span class="l3-lista__palanca"></span></p>
+                  <p class="l3-lista__fila"><span class="l3-lista__texto">Letra grande</span><span class="l3-lista__palanca l3-lista__palanca--si"></span></p>
+                </div>
+              </div>
+
+              <div class="l3-app l3-app--reloj" data-vista="reloj" hidden>
+                <p class="l3-app__barra"><svg class="l3-app__icono" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#l3-i-reloj" xlink:href="#l3-i-reloj"/></svg><span class="l3-app__nombre">Reloj</span></p>
+                <div class="l3-app__cuerpo l3-hora" aria-hidden="true">
+                  <p class="l3-hora__numeros">10:30</p>
+                  <p class="l3-hora__dia">lunes, 3 de marzo</p>
+                </div>
+              </div>
+
+              <!-- Recientes: las apps abiertas, en pequeño (las tarjetas las pone leccion-3.js) -->
+              <div class="l3-recientes" id="l3-recientes" hidden>
+                <p class="l3-recientes__titulo">Apps abiertas</p>
+                <div class="l3-tarjetas" id="l3-tarjetas"></div>
+                <p class="l3-recientes__vacio" id="l3-vacio" hidden>No hay ninguna app abierta.</p>
+              </div>
+
+            </div>
+            <div class="tablet__nav"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>

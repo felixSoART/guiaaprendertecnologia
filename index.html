@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tablet fácil · Aprende a usar tu tablet, paso a paso</title>
+  <meta name="description" content="Aprende a usar tu tablet desde cero, paso a paso y con calma. Para niños, para mayores y para cualquiera que empiece.">
+  <meta name="theme-color" content="#1E4FD8">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icono-180.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/comun.js" defer></script>
+</head>
+<body data-pagina="portada">
+
+  <noscript>
+    <div class="sin-js">
+      <p><strong>Tablet fácil.</strong> Puedes leer todas las lecciones. Los juegos y el botón «Escuchar» no funcionan en este navegador.</p>
+    </div>
+  </noscript>
+
+  <main id="contenido" class="contenedor">
+
+    <!-- Bloque principal -->
+    <section class="portada" aria-labelledby="portada-titulo">
+      <div class="portada__texto">
+        <h1 class="portada__titulo" id="portada-titulo">Aprende a usar <em>tu tablet</em></h1>
+        <p class="portada__lema">Paso a paso y con calma. Para niños, para mayores y para cualquiera que empiece.</p>
+        <a class="boton boton--principal boton--grande" href="lecciones/1-conoce-tu-tablet.html" data-tf-empezar>
+          <span data-tf-empezar-texto>Empezar por la lección 1</span>
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+        <!-- El progreso lo rellena comun.js -->
+        <div class="progreso" data-tf-progreso hidden></div>
+      </div>
+      <div class="portada__imagen">
+        <img class="ilustracion portada__foto" src="assets/img/portada.jpg" width="1200" height="800"
+             alt="Una abuela y su nieto miran juntos una tablet, sentados en un sofá.">
+        <span class="tabi portada__tabi"><img src="assets/img/tabi-hola.png" width="512" height="512" alt="Tabi, una tablet azul con cara, saluda con la mano."></span>
+      </div>
+    </section>
+
+    <!-- Antes de empezar -->
+    <section class="seccion" aria-labelledby="antes-titulo">
+      <h2 class="seccion__titulo" id="antes-titulo">Antes de empezar</h2>
+      <ul class="ideas">
+        <li class="idea">
+          <span class="idea__icono" aria-hidden="true">👆</span>
+          <p class="idea__texto"><strong>Toca sin miedo.</strong> Aquí no se rompe nada.</p>
+        </li>
+        <li class="idea">
+          <span class="idea__icono" aria-hidden="true">🐢</span>
+          <p class="idea__texto"><strong>Ve a tu ritmo.</strong> Puedes repetir todo lo que quieras.</p>
+        </li>
+        <!-- data-tf-solo-voz: comun.js esconde esta idea si el navegador no puede leer en voz alta -->
+        <li class="idea" data-tf-solo-voz>
+          <span class="idea__icono" aria-hidden="true">🔊</span>
+          <p class="idea__texto"><strong>¿Prefieres escuchar?</strong> En cada lección hay botones «Escuchar».</p>
+        </li>
+        <li class="idea">
+          <span class="idea__icono" aria-hidden="true">🔎</span>
+          <p class="idea__texto"><strong>¿Letra pequeña?</strong> Agrándala con los botones «A» de arriba.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Las 8 lecciones. Los datos son los mismos que TF.LECCIONES (js/comun.js). -->
+    <section class="seccion" id="lecciones" aria-labelledby="lecciones-titulo">
+      <h2 class="seccion__titulo" id="lecciones-titulo">Las lecciones</h2>
+      <ol class="lecciones" role="list">
+        <li>
+          <a class="tarjeta-leccion color-leccion-1" href="lecciones/1-conoce-tu-tablet.html" data-tf-tarjeta="1">
+            <img class="tarjeta-leccion__imagen" src="assets/img/leccion-1.jpg" width="1200" height="800" alt="">
+            <span class="tarjeta-leccion__numero"><span class="oculto-visual">Lección </span>1</span>
+            <div class="tarjeta-leccion__cuerpo">
+              <h3 class="tarjeta-leccion__titulo">Conoce tu tablet</h3>
+              <p class="tarjeta-leccion__resumen">Sus partes, encenderla y cargarla.</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="tarjeta-leccion color-leccion-2" href="lecciones/2-los-gestos.html" data-tf-tarjeta="2">
+            <img class="tarjeta-leccion__imagen" src="assets/img/leccion-2.jpg" width="1200" height="800" alt="">
+            <span class="tarjeta-leccion__numero"><span class="oculto-visual">Lección </span>2</span>
+            <div class="tarjeta-leccion__cuerpo">
+              <h3 class="tarjeta-leccion__titulo">Los gestos</h3>
+              <p class="tarjeta-leccion__resumen">Tocar, deslizar, arrastrar y pellizcar.</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="tarjeta-leccion color-leccion-3" href="lecciones/3-pantalla-de-inicio.html" data-tf-tarjeta="3">
+            <img class="tarjeta-leccion__imagen" src="assets/img/leccion-3.jpg" width="1200" height="800" alt="">
+            <span class="tarjeta-leccion__numero"><span class="oculto-visual">Lección </span>3</span>
+            <div class="tarjeta-leccion__cuerpo">
+              <h3 class="tarjeta-leccion__titulo">La pantalla de inicio</h3>
+              <p class="tarjeta-leccion__resumen">Abrir y cerrar apps y volver al inicio.</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="tarjeta-leccion color-leccion-4" href="lecciones/4-ajustes.html" data-tf-tarjeta="4">
+            <img class="tarjeta-leccion__imagen" src="assets/img/leccion-4.jpg" width="1200" height="800" alt="">
+            <span class="tarjeta-leccion__numero"><span class="oculto-visual">Lección </span>4</span>
+            <div class="tarjeta-leccion__cuerpo">
+              <h3 class="tarjeta-leccion__titulo">Los ajustes</h3>
+              <p class="tarjeta-leccion__resumen">Wifi, brillo, volumen y tamaño de letra.</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="tarjeta-leccion color-leccion-5" href="lecciones/5-teclado.html" data-tf-tarjeta="5">
+            <img class="tarjeta-leccion__imagen" src="assets/img/leccion-5.jpg" width="1200" height="800" alt="">
+            <span class="tarjeta-leccion__numero"><span class="oculto-visual">Lección </span>5</span>
+            <div class="tarjeta-leccion__cuerpo">
+              <h3 class="tarjeta-leccion__titulo">El teclado</h3>
+              <p class="tarjeta-leccion__resumen">Escribir, borrar, poner tildes y dictar.</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="tarjeta-leccion color-leccion-6" href="lecciones/6-internet.html" data-tf-tarjeta="6">
+            <img class="tarjeta-leccion__imagen" src="assets/img/leccion-6.jpg" width="1200" height="800" alt="">
+            <span class="tarjeta-leccion__numero"><span class="oculto-visual">Lección </span>6</span>
+            <div class="tarjeta-leccion__cuerpo">
+              <h3 class="tarjeta-leccion__titulo">Internet con Chrome</h3>
+              <p class="tarjeta-leccion__resumen">Buscar cosas y moverte por las páginas.</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="tarjeta-leccion color-leccion-7" href="lecciones/7-apps.html" data-tf-tarjeta="7">
+            <img class="tarjeta-leccion__imagen" src="assets/img/leccion-7.jpg" width="1200" height="800" alt="">
+            <span class="tarjeta-leccion__numero"><span class="oculto-visual">Lección </span>7</span>
+            <div class="tarjeta-leccion__cuerpo">
+              <h3 class="tarjeta-leccion__titulo">Apps importantes</h3>
+              <p class="tarjeta-leccion__resumen">Cámara, fotos, WhatsApp, YouTube y más.</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="tarjeta-leccion color-leccion-8" href="lecciones/8-seguridad.html" data-tf-tarjeta="8">
+            <img class="tarjeta-leccion__imagen" src="assets/img/leccion-8.jpg" width="1200" height="800" alt="">
+            <span class="tarjeta-leccion__numero"><span class="oculto-visual">Lección </span>8</span>
+            <div class="tarjeta-leccion__cuerpo">
+              <h3 class="tarjeta-leccion__titulo">Seguridad</h3>
+              <p class="tarjeta-leccion__resumen">PIN, contraseñas y cómo evitar engaños.</p>
+            </div>
+          </a>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Reto final y diccionario -->
+    <section class="seccion" aria-labelledby="extras-titulo">
+      <h2 class="seccion__titulo" id="extras-titulo">Y además</h2>
+      <div class="extras">
+        <a class="tarjeta-extra tarjeta-extra--reto" href="reto-final.html" data-tf-tarjeta="reto">
+          <span class="tarjeta-extra__icono" aria-hidden="true">🏆</span>
+          <div class="tarjeta-extra__cuerpo">
+            <h3 class="tarjeta-extra__titulo">Reto final</h3>
+            <p class="tarjeta-extra__texto">Comprueba lo que sabes y llévate tu diploma.</p>
+          </div>
+          <span class="tarjeta-extra__flecha" aria-hidden="true"><svg class="icono" viewBox="0 0 24 24" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+        </a>
+        <a class="tarjeta-extra tarjeta-extra--diccionario" href="diccionario.html">
+          <span class="tarjeta-extra__icono" aria-hidden="true">📖</span>
+          <div class="tarjeta-extra__cuerpo">
+            <h3 class="tarjeta-extra__titulo">Diccionario</h3>
+            <p class="tarjeta-extra__texto">Las palabras nuevas, explicadas fácil.</p>
+          </div>
+          <span class="tarjeta-extra__flecha" aria-hidden="true"><svg class="icono" viewBox="0 0 24 24" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Borrar el progreso: discreto y con confirmación en la propia página -->
+    <section class="borrar-progreso" aria-label="Borrar mi progreso">
+      <button type="button" class="boton-enlace" data-tf-borrar aria-expanded="false">Borrar mi progreso</button>
+      <div class="borrar-progreso__caja" data-tf-borrar-caja hidden>
+        <p><strong>¿Quieres borrar tu progreso?</strong> Las lecciones volverán a salir sin hacer.</p>
+        <div class="botones botones--centro">
+          <button type="button" class="boton boton--principal" data-tf-borrar-no>No, dejarlo como está</button>
+          <button type="button" class="boton boton--secundario" data-tf-borrar-si>Sí, borrar</button>
+        </div>
+      </div>
+      <p class="borrar-progreso__mensaje" data-tf-borrar-mensaje role="status" aria-live="polite"></p>
+    </section>
+
+  </main>
+
+</body>
+</html>

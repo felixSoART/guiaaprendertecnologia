@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reto final · Tablet fácil</title>
+  <meta name="description" content="Diez preguntas para repasar todo lo aprendido. Al terminar, te llevas tu diploma.">
+  <meta name="theme-color" content="#1E4FD8">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icono-180.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/practicas/reto-final.css">
+  <script src="js/comun.js" defer></script>
+  <script src="js/practicas/reto-final.js" defer></script>
+</head>
+<body data-pagina="reto">
+
+  <noscript>
+    <div class="sin-js">
+      <p><strong>Tablet fácil.</strong> El reto final no funciona en este navegador. <a href="index.html">Volver al inicio</a></p>
+    </div>
+  </noscript>
+
+  <main id="contenido" class="contenedor">
+
+    <!-- CABECERA DE LA PÁGINA -->
+    <header class="leccion-portada">
+      <div class="leccion-portada__texto">
+        <p class="leccion-portada__numero">Para terminar</p>
+        <h1 class="leccion-portada__titulo">Reto final</h1>
+        <p class="leccion-portada__entrada">Un repaso de todo lo aprendido. Sin prisa: puedes probar las veces que quieras.</p>
+
+        <!-- Solo sale si el reto ya está superado (lo enseña reto-final.js) -->
+        <div class="reto-ya" id="reto-ya" hidden>
+          <p class="reto-ya__texto"><strong>Ya has superado este reto.</strong> Puedes ver tu diploma o hacer el reto otra vez.</p>
+          <button type="button" class="boton boton--acento" id="reto-ver-diploma">Ver mi diploma</button>
+        </div>
+
+        <div class="aprenderas">
+          <h2 class="aprenderas__titulo">Cómo es el reto</h2>
+          <ul>
+            <li>Son 10 preguntas.</li>
+            <li>Si fallas, pruebas otra vez.</li>
+            <li>Al terminar, te llevas un diploma.</li>
+          </ul>
+        </div>
+      </div>
+      <img class="ilustracion leccion-portada__imagen" src="assets/img/reto-final.jpg" width="1200" height="800"
+           alt="Una copa dorada y una medalla, entre confeti y hojas de laurel.">
+    </header>
+
+    <!-- EL RETO (el id="practica" es obligatorio). Al terminar, aquí mismo sale el diploma. -->
+    <section class="practica" id="practica" aria-labelledby="practica-titulo">
+      <p class="practica__etiqueta">Reto final</p>
+      <h2 class="practica__titulo" id="practica-titulo">Las 10 preguntas</h2>
+      <p class="practica__entrada" id="reto-entrada">Lee la pregunta y toca la respuesta buena. Si fallas, no pasa nada.</p>
+
+      <!-- TF.crearTest pinta aquí las preguntas, una cada vez -->
+      <div class="practica__zona" id="reto-test"></div>
+
+      <!-- EL PREMIO: resultado, diploma, nombre e imprimir. Está escondido hasta terminar el test.
+           Entonces reto-final.js lo mete dentro del panel «¡Lo has conseguido!» que crea comun.js. -->
+      <div class="reto-premio" id="reto-premio" hidden>
+        <p class="reto-premio__resultado" id="reto-resultado"></p>
+
+        <div class="reto-diploma" id="reto-diploma" role="group" aria-label="Tu diploma">
+          <div class="reto-diploma__marco">
+            <!-- Medalla: Tabi dentro de un aro dorado, con dos cintas azules -->
+            <div class="reto-diploma__medalla" aria-hidden="true">
+              <svg class="reto-diploma__cinta" viewBox="0 0 96 70" focusable="false">
+                <path d="M26 0h24L34 68 24 53 6 59z" fill="#1E4FD8"/>
+                <path d="M70 0H46l16 68 10-15 18 6z" fill="#173FB0"/>
+                <path d="M38 0 21 56" fill="none" stroke="#fff" stroke-width="3"/>
+                <path d="M58 0l17 56" fill="none" stroke="#fff" stroke-width="3"/>
+              </svg>
+              <span class="reto-diploma__tabi"><img src="assets/img/tabi-bien.png" width="512" height="512" alt=""></span>
+            </div>
+            <p class="reto-diploma__titulo">Diploma</p>
+            <div class="reto-diploma__adorno" aria-hidden="true">
+              <span></span>
+              <svg viewBox="0 0 24 24" focusable="false"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#FFB703" stroke="#D99A00" stroke-width="1.2" stroke-linejoin="round"/></svg>
+              <span></span>
+            </div>
+            <!-- El nombre (o una raya para escribirlo a mano si no se pone) -->
+            <p class="reto-diploma__nombre reto-diploma__nombre--vacio" id="reto-diploma-nombre" aria-hidden="true"></p>
+            <p class="reto-diploma__texto">ha completado la guía <strong>Tablet fácil</strong></p>
+            <p class="reto-diploma__fecha" id="reto-diploma-fecha"></p>
+          </div>
+        </div>
+
+        <div class="reto-nombre">
+          <label class="reto-nombre__etiqueta" for="reto-nombre">Escribe tu nombre (si quieres)</label>
+          <input class="reto-nombre__campo" id="reto-nombre" type="text" maxlength="40"
+                 autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done"
+                 aria-describedby="reto-nombre-nota">
+          <p class="reto-nombre__nota" id="reto-nombre-nota">Saldrá escrito en el diploma.</p>
+        </div>
+
+        <div class="botones botones--centro reto-premio__imprimir">
+          <button type="button" class="boton boton--acento" id="reto-imprimir">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 9V4h10v5"/><rect x="3.5" y="9" width="17" height="8.5" rx="2"/><path d="M7 14h10v6H7z"/></svg>
+            <span>Imprimir el diploma</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>

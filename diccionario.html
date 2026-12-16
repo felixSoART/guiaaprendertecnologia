@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diccionario · Tablet fácil</title>
+  <meta name="description" content="Las palabras nuevas de la tablet, explicadas fácil y por orden alfabético.">
+  <meta name="theme-color" content="#1E4FD8">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icono-180.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/practicas/diccionario.css">
+  <script src="js/comun.js" defer></script>
+  <script src="js/practicas/diccionario.js" defer></script>
+</head>
+<body data-pagina="diccionario">
+
+  <noscript>
+    <div class="sin-js">
+      <p><strong>Tablet fácil.</strong> Puedes leer el diccionario. El botón «Escuchar» no funciona en este navegador. <a href="index.html">Volver al inicio</a></p>
+    </div>
+  </noscript>
+
+  <main id="contenido" class="contenedor">
+
+    <!-- CABECERA DE LA PÁGINA -->
+    <header class="dic-portada">
+      <span class="tabi dic-portada__tabi"><img src="assets/img/tabi-pensando.png" width="512" height="512" alt=""></span>
+      <div class="dic-portada__texto">
+        <h1 class="leccion-portada__titulo">Diccionario</h1>
+        <p class="leccion-portada__entrada dic-portada__entrada">¿Has leído una palabra rara? Búscala aquí. Están por orden alfabético.</p>
+      </div>
+    </header>
+
+    <!-- ÍNDICE DE LETRAS: cada letra salta a sus palabras -->
+    <nav class="dic-indice" id="dic-indice" aria-labelledby="dic-indice-titulo">
+      <p class="dic-indice__titulo" id="dic-indice-titulo">Toca una letra para ir a sus palabras.</p>
+      <ul class="dic-indice__lista" role="list">
+        <li><a class="dic-indice__letra" href="#dic-letra-a"><span class="oculto-visual">Letra </span>A</a></li>
+        <li><a class="dic-indice__letra" href="#dic-letra-b"><span class="oculto-visual">Letra </span>B</a></li>
+        <li><a class="dic-indice__letra" href="#dic-letra-c"><span class="oculto-visual">Letra </span>C</a></li>
+        <li><a class="dic-indice__letra" href="#dic-letra-d"><span class="oculto-visual">Letra </span>D</a></li>
+        <li><a class="dic-indice__letra" href="#dic-letra-e"><span class="oculto-visual">Letra </span>E</a></li>
+        <li><a class="dic-indice__letra" href="#dic-letra-i"><span class="oculto-visual">Letra </span>I</a></li>
+        <li><a class="dic-indice__letra" href="#dic-letra-n"><span class="oculto-visual">Letra </span>N</a></li>
+        <li><a class="dic-indice__letra" href="#dic-letra-p"><span class="oculto-visual">Letra </span>P</a></li>
+        <li><a class="dic-indice__letra" href="#dic-letra-t"><span class="oculto-visual">Letra </span>T</a></li>
+        <li><a class="dic-indice__letra" href="#dic-letra-v"><span class="oculto-visual">Letra </span>V</a></li>
+        <li><a class="dic-indice__letra" href="#dic-letra-w"><span class="oculto-visual">Letra </span>W</a></li>
+      </ul>
+    </nav>
+
+    <!-- LAS PALABRAS, por orden alfabético y agrupadas por su primera letra.
+         El botón «Escuchar» de cada palabra lo pone js/practicas/diccionario.js. -->
+
+    <section class="dic-grupo" id="dic-letra-a" aria-labelledby="dic-titulo-a">
+      <h2 class="dic-grupo__titulo" id="dic-titulo-a"><span class="oculto-visual">Letra </span><span class="dic-grupo__letra">A</span></h2>
+      <ul class="dic-lista" role="list">
+        <li class="dic-palabra" id="dic-actualizar">
+          <h3 class="dic-palabra__nombre">Actualizar</h3>
+          <p class="dic-palabra__texto">Es poner una mejora en la tablet o en una app (se dice «ap»). Así queda más protegida.</p>
+          <div class="dic-palabra__pie">
+            <a class="dic-palabra__leccion color-leccion-8" href="lecciones/8-seguridad.html"><span class="dic-palabra__numero" aria-hidden="true">8</span><span class="dic-palabra__sale">Sale en la lección&nbsp;8</span></a>
+          </div>
+        </li>
+        <li class="dic-palabra" id="dic-ajustes">
+          <h3 class="dic-palabra__nombre">Ajustes</h3>
+          <p class="dic-palabra__texto">Es la app donde cambias la luz, el sonido y la letra. Su dibujo es una rueda con dientes.</p>
+          <div class="dic-palabra__pie">
+            <a class="dic-palabra__leccion color-leccion-4" href="lecciones/4-ajustes.html"><span class="dic-palabra__numero" aria-hidden="true">4</span><span class="dic-palabra__sale">Sale en la lección&nbsp;4</span></a>
+          </div>
+        </li>
+        <li class="dic-palabra" id="dic-app">
+          <h3 class="dic-palabra__nombre">App</h3>
+          <p class="dic-palabra__dicho">Se dice <strong>«ap»</strong>. También se dice <strong>aplicación</strong>.</p>
+          <p class="dic-palabra__texto">Es como una herramienta: cada app sirve para una cosa. Una hace fotos, otra enseña vídeos.</p>
+          <div class="dic-palabra__pie">
+            <a class="dic-palabra__leccion color-leccion-3" href="lecciones/3-pantalla-de-inicio.html"><span class="dic-palabra__numero" aria-hidden="true">3</span><span class="dic-palabra__sale">Sale en la lección&nbsp;3</span></a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="dic-grupo" id="dic-letra-b" aria-labelledby="dic-titulo-b">
+      <h2 class="dic-grupo__titulo" id="dic-titulo-b"><span class="oculto-visual">Letra </span><span class="dic-grupo__letra">B</span></h2>
+      <ul class="dic-lista" role="list">
+        <li class="dic-palabra" id="dic-bateria">
+          <h3 class="dic-palabra__nombre">Batería</h3>
+          <p class="dic-palabra__texto">Es la pila que lleva dentro la tablet. Si queda poca, enchufa el cargador.</p>
+          <div class="dic-palabra__pie">
+            <a class="dic-palabra__leccion color-leccion-1" href="lecciones/1-conoce-tu-tablet.html"><span class="dic-palabra__numero" aria-hidden="true">1</span><span class="dic-palabra__sale">Sale en la lección&nbsp;1</span></a>
+          </div>
+        </li>
+        <li class="dic-palabra" id="dic-bloquear">
+          <h3 class="dic-palabra__nombre">Bloquear</h3>
+          <p class="dic-palabra__texto">Es apagar solo la pantalla, como cerrar una puerta. Se hace pulsando un momento el botón de encendido.</p>
+          <div class="dic-palabra__pie">
+            <a class="dic-palabra__leccion color-leccion-1" href="lecciones/1-conoce-tu-tablet.html"><span class="dic-palabra__numero" aria-hidden="true">1</span><span class="dic-palabra__sale">Sale en la lección&nbsp;1</span></a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="dic-grupo" id="dic-letra-c" aria-labelledby="dic-titulo-c">
+      <h2 class="dic-grupo__titulo" id="dic-titulo-c"><span class="oculto-visual">Letra </span><span class="dic-grupo__letra">C</span></h2>
+      <ul class="dic-lista" role="list">
+        <li class="dic-palabra" id="dic-contrasena">
+          <h3 class="dic-palabra__nombre">Contraseña</h3>
+          <p class="dic-palabra__dicho">También se dice <strong>clave</strong>.</p>
+          <p class="dic-palabra__texto">Es una palabra secreta, como una llave: abre tus cosas. No se la des a nadie.</p>
+          <div class="dic-palabra__pie">
+            <a class="dic-palabra__leccion color-leccion-8" href="lecciones/8-seguridad.html"><span class="dic-palabra__numero" aria-hidden="true">8</span><span class="dic-palabra__sale">Sale en la lección&nbsp;8</span></a>
+          </div>
+        </li>
+        <li class="dic-palabra" id="dic-correo-electronico">
+          <h3 class="dic-palabra__nombre">Correo electrónico</h3>
+          <p class="dic-palabra__dicho">También se dice <strong>correo</strong> o <strong>email</strong> (se dice «imeil»).</p>
+          <p class="dic-palabra__texto">Son cartas que se mandan por internet. Llegan en unos segundos.</p>
+          <div class="dic-palabra__pie">
+            <a class="dic-palabra__leccion color-leccion-7" href="lecciones/7-apps.html"><span class="dic-palabra__numero" aria-hidden="true">7</span><span class="dic-palabra__sale">Sale en la lección&nbsp;7</span></a>
+          </div>
+        </li>
+        <li class="dic-palabra" id="dic-cuenta">
+          <h3 class="dic-palabra__nombre">Cuenta</h3>
+          <p class="dic-palabra__texto">Es como el carné de la biblioteca: dice quién eres. Para entrar en tu cuenta, escribes tu correo y tu contraseña.</p>
+          <!-- Esta palabra no sale en ninguna lección: por eso no lleva «Sale en la lección N» -->
+          <div class="dic-palabra__pie"></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="dic-grupo" id="dic-letra-d" aria-labelledby="dic-titulo-d">
+      <h2 class="dic-grupo__titulo" id="dic-titulo-d"><span class="oculto-visual">Letra </span><span class="dic-grupo__letra">D</span></h2>
+      <ul class="dic-lista" role="list">
+        <li class="dic-palabra" id="dic-descargar">
+          <h3 class="dic-palabra__nombre">Descargar</h3>
+          <p class="dic-palabra__dicho">También se dice <strong>bajar</strong>.</p>
+          <p class="dic-palabra__texto">Es traer algo de internet y guardarlo en tu tablet. Puede ser una foto, una canción o una app.</p>
+          <div class="dic-palabra__pie">
+            <a class="dic-palabra__leccion color-leccion-7" href="lecciones/7-apps.html"><span class="dic-palabra__numero" aria-hidden="true">7</span><span class="dic-palabra__sale">Sale en la lección&nbsp;7</span></a>
+          </div>
+        </li>
+        <li class="dic-palabra" id="dic-deslizar">
+          <h3 class="dic-palabra__nombre">Deslizar</h3>
+          <p class="dic-palabra__texto">Es mover el dedo por la pantalla sin levantarlo. Sirve para subir y bajar por una página y para pasar fotos.</p>
+          <div class="dic-palabra__pie">
+            <a class="dic-palabra__leccion color-leccion-2" href="lecciones/2-los-gestos.html"><span class="dic-palabra__numero" aria-hidden="true">2</span><span class="dic-palabra__sale">Sale en la lección&nbsp;2</span></a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="dic-grupo" id="dic-letra-e" aria-labelledby="dic-titulo-e">
+      <h2 class="dic-grupo__titulo" id="dic-titulo-e"><span class="oculto-visual">Letra </span><span class="dic-grupo__letra">E</span></h2>
+      <ul class="dic-lista" role="list">
+        <li class="dic-palabra" id="dic-enlace">
+          <h3 class="dic-palabra__nombre">Enlace</h3>
+          <p class="dic-palabra__dicho">También se dice <strong>link</strong>.</p>
+          <p class="dic-palabra__texto">Es un texto que, al tocarlo, te lleva a una página. Muchas veces está en azul o subrayado.</p>
+          <div class="dic-palabra__pie">
+            <a class="dic-palabra__leccion color-leccion-8" href="lecciones/8-seguridad.html"><span class="dic-palabra__numero" aria-hidden="true">8</span><span class="dic-palabra__sale">Sale en la lección&nbsp;8</span></a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="dic-grupo" id="dic-letra-i" aria-labelledby="dic-titulo-i">
+      <h2 class="dic-grupo__titulo" id="dic-titulo-i"><span class="oculto-visual">Letra </span><span class="dic-grupo__letra">I</span></h2>
+      <ul class="dic-lista" role="list">
+        <li class="dic-palabra" id="dic-icono">
+          <h3 class="dic-palabra__nombre">Icono</h3>
+          <p class="dic-palabra__texto">Es el dibujo pequeño de una app. Lo tocas y la app se abre.</p>
+          <div class="dic-palabra__pie">
+            <a class="dic-palabra__leccion color-leccion-3" href="lecciones/3-pantalla-de-inicio.html"><span class="dic-palabra__numero" aria-hidden="true">3</span><span class="dic-palabra__sale">Sale en la lección&nbsp;3</span></a>
+          </div>
+        </li>
+        <li class="dic-palabra" id="dic-instalar">
+          <h3 class="dic-palabra__nombre">Instalar</h3>
+          <p class="dic-palabra__texto">Es poner una app nueva en tu tablet. Se hace en la tienda de las apps: Play Store (se dice «plei estor»).</p>
+          <div class="dic-palabra__pie">
+            <a class="dic-palabra__leccion color-leccion-7" href="lecciones/7-apps.html"><span class="dic-palabra__numero" aria-hidden="true">7</span><span class="dic-palabra__sale">Sale en la lección&nbsp;7</span></a>
+          </div>
+        </li>
+        <li class="dic-palabra" id="dic-internet">
+          <h3 class="dic-palabra__nombre">Internet</h3>
+          <p class="dic-palabra__texto">Es como una biblioteca enorme, con páginas de todo el mundo. Para entrar, la tablet tiene que estar conectada al wifi (se dice «güifi»).</p>
+          <div class="dic-palabra__pie">
+            <a class="dic-palabra__leccion color-leccion-6" href="lecciones/6-internet.html"><span class="dic-palabra__numero" aria-hidden="true">6</span><span class="dic-palabra__sale">Sale en la lección&nbsp;6</span></a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="dic-grupo" id="dic-letra-n" aria-labelledby="dic-titulo-n">
+      <h2 class="dic-grupo__titulo" id="dic-titulo-n"><span class="oculto-visual">Letra </span><span class="dic-grupo__letra">N</span></h2>
+      <ul class="dic-lista" role="list">
+        <li class="dic-palabra" id="dic-navegador">
+          <h3 class="dic-palabra__nombre">Navegador</h3>
+          <p class="dic-palabra__texto">Es la app que te enseña las páginas de internet. En muchas tablets se llama Chrome (se dice «crom»).</p>
+          <div class="dic-palabra__pie">
+            <a class="dic-palabra__leccion color-leccion-6" href="lecciones/6-internet.html"><span class="dic-palabra__numero" aria-hidden="true">6</span><span class="dic-palabra__sale">Sale en la lección&nbsp;6</span></a>
+          </div>
+        </li>
+        <li class="dic-palabra" id="dic-notificacion">
+          <h3 class="dic-palabra__nombre">Notificación</h3>
+          <p class="dic-palabra__dicho">También se dice <strong>aviso</strong>.</p>
+          <p class="dic-palabra__texto">Es un aviso corto, como el timbre de casa. Te dice que ha llegado algo nuevo, por ejemplo un mensaje.</p>
+          <div class="dic-palabra__pie">
+            <a class="dic-palabra__leccion color-leccion-3" href="lecciones/3-pantalla-de-inicio.html"><span class="dic-palabra__numero" aria-hidden="true">3</span><span class="dic-palabra__sale">Sale en la lección&nbsp;3</span></a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="dic-grupo" id="dic-letra-p" aria-labelledby="dic-titulo-p">
+      <h2 class="dic-grupo__titulo" id="dic-titulo-p"><span class="oculto-visual">Letra </span><span class="dic-grupo__letra">P</span></h2>
+      <ul class="dic-lista" role="list">
+        <li class="dic-palabra" id="dic-pantalla-de-inicio">
+          <h3 class="dic-palabra__nombre">Pantalla de inicio</h3>
+          <p class="dic-palabra__texto">Es la pantalla principal, la «casa» de la tablet. En ella están los iconos de tus apps.</p>
+          <div class="dic-palabra__pie">
+            <a class="dic-palabra__leccion color-leccion-3" href="lecciones/3-pantalla-de-inicio.html"><span class="dic-palabra__numero" aria-hidden="true">3</span><span class="dic-palabra__sale">Sale en la lección&nbsp;3</span></a>
+          </div>
+        </li>
+        <li class="dic-palabra" id="dic-pestana">
+          <h3 class="dic-palabra__nombre">Pestaña</h3>
+          <p class="dic-palabra__texto">Es cada página que tienes abierta en el navegador. Son como las hojas de una carpeta.</p>
+          <div class="dic-palabra__pie">
+            <a class="dic-palabra__leccion color-leccion-6" href="lecciones/6-internet.html"><span class="dic-palabra__numero" aria-hidden="true">6</span><span class="dic-palabra__sale">Sale en la lección&nbsp;6</span></a>
+          </div>
+        </li>
+        <li class="dic-palabra" id="dic-pin">
+          <h3 class="dic-palabra__nombre">PIN</h3>
+          <p class="dic-palabra__texto">Es un número secreto, como el de la tarjeta del banco. La tablet te lo pide antes de dejarte entrar.</p>
+          <div class="dic-palabra__pie">
+            <a class="dic-palabra__leccion color-leccion-8" href="lecciones/8-seguridad.html"><span class="dic-palabra__numero" aria-hidden="true">8</span><span class="dic-palabra__sale">Sale en la lección&nbsp;8</span></a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="dic-grupo" id="dic-letra-t" aria-labelledby="dic-titulo-t">
+      <h2 class="dic-grupo__titulo" id="dic-titulo-t"><span class="oculto-visual">Letra </span><span class="dic-grupo__letra">T</span></h2>
+      <ul class="dic-lista" role="list">
+        <li class="dic-palabra" id="dic-teclado">
+          <h3 class="dic-palabra__nombre">Teclado</h3>
+          <p class="dic-palabra__texto">Son las letras que salen en la pantalla para escribir. Aparece solo cuando tocas un sitio donde se escribe.</p>
+          <div class="dic-palabra__pie">
+            <a class="dic-palabra__leccion color-leccion-5" href="lecciones/5-teclado.html"><span class="dic-palabra__numero" aria-hidden="true">5</span><span class="dic-palabra__sale">Sale en la lección&nbsp;5</span></a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="dic-grupo" id="dic-letra-v" aria-labelledby="dic-titulo-v">
+      <h2 class="dic-grupo__titulo" id="dic-titulo-v"><span class="oculto-visual">Letra </span><span class="dic-grupo__letra">V</span></h2>
+      <ul class="dic-lista" role="list">
+        <li class="dic-palabra" id="dic-videollamada">
+          <h3 class="dic-palabra__nombre">Videollamada</h3>
+          <p class="dic-palabra__texto">Es una llamada en la que os veis. Se puede hacer con WhatsApp (se dice «guasap»).</p>
+          <div class="dic-palabra__pie">
+            <a class="dic-palabra__leccion color-leccion-7" href="lecciones/7-apps.html"><span class="dic-palabra__numero" aria-hidden="true">7</span><span class="dic-palabra__sale">Sale en la lección&nbsp;7</span></a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="dic-grupo" id="dic-letra-w" aria-labelledby="dic-titulo-w">
+      <h2 class="dic-grupo__titulo" id="dic-titulo-w"><span class="oculto-visual">Letra </span><span class="dic-grupo__letra">W</span></h2>
+      <ul class="dic-lista" role="list">
+        <li class="dic-palabra" id="dic-wifi">
+          <h3 class="dic-palabra__nombre">Wifi</h3>
+          <p class="dic-palabra__dicho">Se dice <strong>«güifi»</strong>. También se escribe <strong>Wi-Fi</strong>.</p>
+          <p class="dic-palabra__texto">Es internet sin cables. Llega por el aire, como la radio, desde un aparato que hay en casa.</p>
+          <div class="dic-palabra__pie">
+            <a class="dic-palabra__leccion color-leccion-4" href="lecciones/4-ajustes.html"><span class="dic-palabra__numero" aria-hidden="true">4</span><span class="dic-palabra__sale">Sale en la lección&nbsp;4</span></a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- FINAL: subir al índice de letras (la página es larga) o salir al inicio -->
+    <div class="botones botones--centro dic-fin">
+      <a class="boton boton--secundario boton--grande" href="#dic-indice">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.5v-15"/><path d="m5.5 11 6.5-6.5 6.5 6.5"/></svg>
+        <span>Subir a las letras</span>
+      </a>
+      <a class="boton boton--principal boton--grande" href="index.html">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>
+        <span>Volver al inicio</span>
+      </a>
+    </div>
+
+  </main>
+
+</body>
+</html>

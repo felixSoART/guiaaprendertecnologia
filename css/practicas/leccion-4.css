@@ -1,0 +1,313 @@
+/* ==========================================================================
+   LECCIÓN 4 «Los ajustes» — estilos propios
+   Todas las clases empiezan por «l4-» para no chocar con otras lecciones.
+   Dentro de la maqueta .tablet todo se mide en em (ver estilos.css, punto 16).
+   ========================================================================== */
+
+
+/* DIBUJOS DE LOS PASOS 3 Y 4: la bolita se mueve sola --------------------- */
+
+/* Nada se mueve sin parar: leccion-4.js pone .l4-animado--en-marcha cuando el dibujo
+   entra en pantalla, y entonces la bolita va a la derecha 3 veces y se queda allí. */
+.l4-animado--en-marcha .l4-bolita--brillo { animation: l4-ir-brillo 2.6s ease-in-out 3; }
+.l4-animado--en-marcha .l4-bolita--letra { animation: l4-ir-letra 2.6s ease-in-out 3; }
+@keyframes l4-ir-brillo {
+  0%, 15% { transform: translateX(-62px); }
+  70%, 100% { transform: translateX(0); }
+}
+@keyframes l4-ir-letra {
+  0%, 15% { transform: translateX(-118px); }
+  70%, 100% { transform: translateX(0); }
+}
+
+
+/* PRÁCTICA «Tus ajustes»: una app de Ajustes de mentira ------------------- */
+
+.l4-pantalla { background: var(--gris-suave); }
+
+/* El «brillo» de la pantalla: una sombra por encima de todo, que no estorba al tocar.
+   Nivel 5 = sin sombra. El nivel lo pone leccion-4.js en data-brillo.
+   En el nivel 3, el del principio, la sombra es muy suave: la pantalla se lee bien desde
+   el primer momento y aun así se nota cuando sube el brillo. */
+.l4-sombra {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  z-index: 5;
+  background: var(--tinta);
+  opacity: 0.11;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.l4-pantalla[data-brillo="1"] .l4-sombra { opacity: 0.4; }
+.l4-pantalla[data-brillo="2"] .l4-sombra { opacity: 0.25; }
+.l4-pantalla[data-brillo="3"] .l4-sombra { opacity: 0.11; }
+.l4-pantalla[data-brillo="4"] .l4-sombra { opacity: 0.05; }
+.l4-pantalla[data-brillo="5"] .l4-sombra { opacity: 0; }
+
+/* Cada vista de la app (Ajustes, Wi-Fi, Pantalla) ocupa toda la pantalla */
+.l4-vista {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 0.8em 0.5em;
+}
+.l4-vista__titulo {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  margin: 0;
+  padding: 0.35em 0.1em 0.3em;
+  font-size: 1.7em;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.l4-vista__titulo:focus { box-shadow: none; }      /* recibe el foco al cambiar de vista, sin marco */
+.l4-rueda { flex: none; width: 1.1em; height: 1.1em; fill: var(--azul); }
+
+/* Listas de filas grandes (los apartados de Ajustes y los nombres de wifi).
+   Una columna en vertical y dos en horizontal: se colocan solas. */
+.l4-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17em, 1fr));
+  gap: 0.6em;
+  align-content: start;
+}
+.l4-fila {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  min-width: 0;
+  min-height: 4.9em;
+  padding: 0.5em 0.8em;
+  border: 0.16em solid var(--gris-borde);
+  border-radius: 1.1em;
+  background: var(--blanco);
+  color: var(--tinta);
+  font-size: 1em;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+}
+.l4-fila:active { background: var(--azul-suave); border-color: var(--azul); }
+.l4-fila__icono {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.1em; height: 3.1em;
+  border-radius: 0.9em;
+  background: var(--azul);
+  color: var(--blanco);
+}
+.l4-fila__icono--pantalla { background: var(--amarillo); color: var(--tinta); }
+.l4-fila__icono--sonido { background: var(--l2); }
+.l4-fila__icono--bateria { background: var(--verde-oscuro); }
+.l4-fila svg { display: block; width: 2em; height: 2em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.l4-fila svg .l4-relleno { fill: currentColor; stroke: none; }
+.l4-fila__textos { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.l4-fila__nombre { font-size: 1.45em; font-weight: 800; }
+.l4-fila__nota { font-size: 1.15em; font-weight: 600; color: var(--tinta-suave); }
+.l4-fila__nota--bien { display: flex; align-items: center; gap: 0.3em; color: var(--verde-texto); font-weight: 800; }
+.l4-fila .l4-fila__nota--bien .icono { width: 1.15em; height: 1.15em; stroke-width: 3.6; }
+
+/* Nota de debajo de una lista. Solo sale con las misiones ya terminadas, al tocar algo
+   que en esta práctica no se abre: así ese toque también tiene respuesta. */
+.l4-vista__nota {
+  flex: none;
+  max-width: none;
+  margin: 0.5em 0 0;
+  padding: 0.35em 0.6em;
+  border-radius: 0.8em;
+  background: var(--azul-suave);
+  color: var(--tinta);
+  font-size: 1.2em;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+
+/* Nombres de wifi: dibujo de la señal, nombre y candado */
+.l4-red__senal { flex: none; display: flex; align-items: center; justify-content: center; width: 2.6em; height: 2.6em; }
+.l4-red__candado { flex: none; color: var(--tinta-suave); }
+.l4-red__candado svg { width: 1.8em; height: 1.8em; }
+.l4-red--conectada { border-color: var(--verde); background: var(--verde-suave); }
+
+/* Fallo amable: la fila o el botón tocado se marca un momento (además sale el mensaje) */
+.l4-fila.l4-casi { border-color: var(--coral); border-style: dashed; background: var(--coral-suave); }
+.tablet__nav-boton.l4-casi { background: var(--coral-suave); box-shadow: inset 0 0 0 0.16em var(--coral); }
+
+/* La contraseña: se escribe sola, con puntitos */
+.l4-clave {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 26em;
+  margin: 0 auto;
+  padding: 0.7em 0.9em 0.9em;
+  border: 0.16em solid var(--gris-borde);
+  border-radius: 1.1em;
+  background: var(--blanco);
+}
+.l4-clave__titulo { margin: 0 0 0.35em; font-size: 1.4em; font-weight: 800; line-height: 1.25; }
+.l4-clave__titulo:focus { box-shadow: none; }
+.l4-clave__caja {
+  display: flex;
+  align-items: center;
+  height: 3.2em;
+  margin: 0;
+  padding: 0 0.9em;
+  border: 0.16em solid var(--tinta-suave);
+  border-radius: 0.8em;
+  background: var(--blanco);
+}
+.l4-clave__puntos { display: flex; align-items: center; gap: 0.5em; }
+.l4-punto { width: 0.8em; height: 0.8em; border-radius: 50%; background: var(--tinta); }
+.l4-clave__nota { margin: 0.25em 0 0.55em; font-size: 1.15em; font-weight: 600; color: var(--tinta-suave); }
+.l4-conectar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.7em;
+  padding: 0 1em;
+  border: 0;
+  border-radius: 1.2em;
+  background: var(--azul);
+  box-shadow: 0 0.3em 0 var(--azul-sombra);
+  color: var(--blanco);
+  font-size: 1em;
+  cursor: pointer;
+}
+.l4-conectar span { font-size: 1.55em; font-weight: 800; }
+.l4-conectar:active { background: var(--azul-oscuro); box-shadow: 0 0.1em 0 var(--azul-sombra); }
+
+/* Al conectar, un aro amarillo señala el dibujo del wifi de la barra de arriba */
+.l4-estado--recien .tablet__wifi { position: relative; }
+.l4-estado--recien .tablet__wifi::after {
+  content: "";
+  position: absolute;
+  top: -0.4em; right: -0.5em; bottom: -0.4em; left: -0.5em;
+  border: 0.22em solid var(--amarillo);
+  border-radius: 1em;
+  animation: l4-latir 1.2s ease-in-out 3;
+}
+@keyframes l4-latir {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.35); }
+}
+
+/* Vista «Pantalla»: las dos barras y, al lado o debajo, el texto de muestra */
+.l4-cuerpo { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.l4-controles {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 0.2em 0.5em 0.3em;
+  border: 0.16em solid var(--gris-borde);
+  border-radius: 1.1em;
+  background: var(--blanco);
+}
+.l4-ajuste + .l4-ajuste { margin-top: 0.3em; }
+.l4-ajuste__nombre { display: flex; align-items: center; gap: 0.5em; height: 1.9em; margin: 0; padding: 0 0.2em; line-height: 1; }
+.l4-ajuste__icono { flex: none; width: 1.6em; height: 1.6em; fill: none; stroke: var(--tinta); stroke-width: 2.4; stroke-linecap: round; }
+.l4-ajuste__icono .l4-relleno { fill: var(--amarillo); }
+.l4-ajuste__icono--letra {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0.14em solid var(--tinta);
+  border-radius: 0.4em;
+  font-weight: 800;
+  line-height: 1;
+}
+.l4-ajuste__texto { font-size: 1.3em; font-weight: 800; }
+.l4-ajuste__valor { margin-left: auto; font-size: 1.2em; font-weight: 700; color: var(--tinta-suave); }
+
+/* La barra deslizante: botón −, barra con bolita y botón +.
+   Vale tocar en cualquier punto de la barra, arrastrar la bolita, usar − y + o las flechas. */
+.l4-barra { display: flex; align-items: center; gap: 0.5em; }
+.l4-barra__boton {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.7em; height: 4.7em;
+  padding: 0;
+  border: 0.18em solid var(--azul);
+  border-radius: 1.2em;
+  background: var(--blanco);
+  color: var(--azul-oscuro);
+  font-size: 1em;
+  cursor: pointer;
+}
+.l4-barra__boton svg { width: 2.3em; height: 2.3em; fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; }
+.l4-barra__boton:active { background: var(--azul-suave); }
+.l4-barra__pista {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 4.7em;
+  border-radius: 1.2em;
+  cursor: pointer;
+  touch-action: none;                     /* al arrastrar aquí, la página no se mueve */
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* El carril va de centro a centro de la bolita: 0 % = izquierda del todo, 100 % = derecha del todo */
+.l4-barra__carril { position: absolute; top: 0; bottom: 0; left: 2em; right: 2em; }
+.l4-barra__raya, .l4-barra__relleno {
+  position: absolute;
+  top: 50%; left: -0.8em;
+  height: 1.1em;
+  margin-top: -0.55em;
+  border-radius: 0.55em;
+}
+.l4-barra__raya { right: -0.8em; background: var(--azul-claro); box-shadow: inset 0 0 0 0.1em var(--gris-borde); }
+.l4-barra__relleno { box-sizing: content-box; width: 50%; padding-right: 0.8em; background: var(--azul); transition: width 0.12s ease; }
+.l4-barra__marca {                       /* un puntito por cada posición de la bolita */
+  position: absolute;
+  top: 50%;
+  width: 0.44em; height: 0.44em;
+  margin: -0.22em 0 0 -0.22em;
+  border-radius: 50%;
+  background: var(--blanco);
+}
+.l4-barra__bolita {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 3.8em; height: 3.8em;
+  margin: -1.9em 0 0 -1.9em;
+  border: 0.34em solid var(--azul);
+  border-radius: 50%;
+  background: var(--blanco);
+  box-shadow: 0 0.2em 0.5em rgba(27, 35, 64, 0.3);
+  transition: left 0.12s ease;
+}
+.l4-barra__pista:active .l4-barra__bolita { background: var(--amarillo-claro); }
+
+/* El texto de muestra: crece con la barra «Tamaño de letra» */
+.l4-muestra {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.6em;
+  padding: 0.4em 0.6em;
+  overflow: hidden;
+  border: 0.16em dashed var(--gris-borde);
+  border-radius: 1.1em;
+  background: var(--blanco);
+  text-align: center;
+}
+.l4-muestra__texto { margin: 0; font-size: 1.4em; font-weight: 700; line-height: 1.2; transition: font-size 0.15s ease; }
+
+/* En horizontal (ventana de 600 px o más): las barras a la izquierda y la muestra a la derecha */
+@media (min-width: 600px) {
+  .l4-cuerpo { flex-direction: row; align-items: stretch; }
+  .l4-controles { flex: 1 1 auto; }
+  .l4-muestra { flex: none; width: 12em; margin: 0 0 0 0.7em; }
+}
